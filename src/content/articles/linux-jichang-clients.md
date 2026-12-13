@@ -386,7 +386,52 @@ sudo sysctl --system
 
 ---
 
-## 十、写给 Linux 用户的最后几句大实话
+## 十、桌面发行版差异实录：Ubuntu、Arch、Fedora、Debian 与 NixOS 踩坑备忘
+
+同样是 Linux，不同发行版的包管理、桌面环境（Wayland vs X11）和网络管理器（NetworkManager vs systemd-networkd）脾气差别很大。很多新手照着 Ubuntu 教程在 Arch 或 Fedora 上敲命令，结果第一步就卡住。把五大主流发行版最容易撞墙的细节整理成一份实操备忘，以后换系统直接对号入座：
+
+### 1. Ubuntu 22.04 / 24.04 LTS（GNOME 桌面 + Wayland）
+
+- **系统代理开关位置**：GNOME 桌面在“设置 → 网络 → 网络代理”里接管 `gsettings` 系统代理。Clash Verge Rev 开启“系统代理”后会自动写入 GNOME 环境变量，Chrome、Firefox（需把代理设为“使用系统代理设置”）和大部分 Electron 应用都能直接生效；
+- **Wayland 下的托盘图标消失问题**：Ubuntu 24.04 默认 GNOME 桌面有时候看不到右上角客户端托盘图标，装一个官方仓库自带的 `gnome-shell-extension-appindicator` 插件并注销重登即可恢复；
+- **Snap 版软件与终端隔离**：Ubuntu 默认用 Snap 装的 Firefox 或某些 GUI 工具在沙盒里有时读不到本地环境变量，遇到 Snap 版浏览器不走系统代理，直接开启 Clash Verge Rev 的 **TUN 模式**（服务模式）是最省事的一键解法，不用跟 Snap 沙盒较劲。
+
+### 2. Arch Linux / Manjaro / EndeavourOS（滚动发行版）
+
+- **最舒服的安装姿势**：Arch 生态几乎不需要手动去 GitHub 下压缩包，AUR 里长期有社区维护的 `clash-verge-rev-bin`、`mihomo-bin`、`sing-box-bin`，一行 `yay -S clash-verge-rev-bin` 搞定依赖、桌面快捷方式与更新；
+- **rolling update 后的内核联动**：Arch 滚动升级极快，偶尔遇到 `sing-box` 大版本自动升级把旧订阅里的废弃字段踢出局，建议在 `/etc/pacman.conf` 遇到大版本破坏性变更前先看一眼 Release Notes，或者同时在机器里留着 `mihomo` 作备用核心，几秒钟就能无缝切换；
+- **无桌面极简窗口管理器（Hyprland / Sway / i3）**：用 Wayland 平铺管理器时，很多人干脆不装图形前端，直接 `systemctl --user enable --now mihomo`，在 Waybar 状态栏加一个小脚本按钮显示当前出口节点，既省内存又极客。
+
+### 3. Fedora Workstation / Silverblue（强安全与 SELinux 环境）
+
+- **原生 `.rpm` 包优先**：Clash Verge Rev 每次发版都会提供 `.rpm` 安装包，用 `sudo dnf install ./Clash.Verge_*.rpm` 安装会自动处理依赖与 SELinux 上下文，比手动解压二进制少踩一半坑；
+- **防火墙 `firewalld` 放行局域网共享**：如果你把 Fedora 笔记本的代理共享给同 Wi-Fi 下的手机或 Switch（开了 `allow-lan: true`），别忘了 `sudo firewall-cmd --add-port=7897/tcp --add-port=7897/udp --permanent && sudo firewall-cmd --reload`，否则局域网其他设备连 7897 端口一律被 `firewalld` 静默丢弃。
+
+### 4. Debian 12 (Bookworm) / 服务器与树莓派首选
+
+- Debian 稳如磐石，但自带软件源里的版本偏旧。部署原生 `mihomo` 或 `sing-box` 时，建议直接用官方提供的二进制包或官方 APT 源，不要去装第三方过时仓库里的老版本；
+- 树莓派（Raspberry Pi OS 64-bit）和国产 ARM 盒子（如香橙派、玩客云刷 Armbian）务必用 `uname -m` 确认架构是 `aarch64`（对应 `linux-arm64`）还是 `armv7l`（对应 `linux-armv7`），装错架构会直接报 `Exec format error`。另外树莓派如果插着 TF 卡跑 7×24 小时旁路由，一定记得把 `mihomo` 日志级别调到 `error` 并限制 `journald` 写入量，保护 TF 卡寿命。
+
+### 5. 国内高校/企业局域网 Linux 机器的“双层代理”救急法
+
+不少读者在实验室集群或公司研发内网 Linux 机器上，连出去访问国内网站本身就必须先经过单位的 HTTP 代理（比如 `http://10.10.1.5:8080`），这种环境下你直接跑机场节点会发现根本连不上机场中转入口。
+这时候可以在 `mihomo` 的配置里利用 **`dialer-proxy`** 链式代理能力：先定义一个指向单位内网代理的 `type: http` 出站，再把机场节点的 `dialer-proxy` 指过去，就能让机场加密流量合法地穿过单位内网出口再奔向海外节点。前提当然是先确认符合单位的合规安全管理规定，不要触碰生产网络红线。
+
+### 6. Linux 终端与浏览器协同排错的 4 条实用习惯
+
+很多从 Windows 或 macOS 刚切到 Linux 桌面的开发者，一开始最不适应的是“为什么浏览器能打开 GitHub，终端里却报错；或者终端通了，Electron 写的 VS Code 和 Cursor 里的扩展市场却死活加载不出来”。把下面四条日常习惯养成，基本可以彻底告别 Linux 代理玄学：
+
+- **统一本地端口记忆**：不管是桌面端的 Clash Verge Rev 还是后台跑的原生 `mihomo` / `sing-box`，尽量把全机所有工具的混合代理端口固定在同一个数字（比如统一用 `7897`），这样你在 `~/.zshrc`、`~/.ssh/config`、`docker.service` 和 IDE 设置里永远只需要记一个端口号，换客户端也不用全盘改配置；
+- **Electron 类桌面软件（VS Code / Cursor / Discord / Telegram）优先靠 TUN 接管**：很多 Electron 应用在 Linux 下对环境变量的读取行为极不一致，与其在启动参数里一个个手动加 `--proxy-server="http://127.0.0.1:7897"`，不如直接把桌面客户端的 TUN 虚拟网卡模式常开，所有图形软件、浏览器与命令行工具一次性透明接管，再也不用在各个软件设置里翻代理选项；
+- **善用 `ss -tulpn` 查端口，别靠猜**：每次感觉代理没生效，第一反应先在终端敲一句 `ss -tulpn | grep 7897`，只要看到 `LISTEN` 和对应的进程名（`verge-mihomo` 或 `sing-box`），就能立刻确认底层内核活着；如果输出为空，说明客户端压根没把监听端口拉起来，直接去翻 `journalctl` 或软件日志即可；
+- **给多台 Linux 主机用同一套 Git 私有仓库同步自定义覆写规则**：如果你同时维护家里的 Ubuntu 台式机、实验室的 Debian 工作站和一台吃灰的树莓派，把自己的自定义分流覆写文件（不含真实机场订阅 Token！）放进一个私有仓库，每次新增一条国内直连域名或公司内网网段，一拉取全设备同步，维护成本直接归零。
+- **公网云服务器（VPS）上切记不要乱放开 `allow-lan: true`**：很多新手在腾讯云、阿里云或海外 VPS 上装了 `mihomo` 帮自己拉 GitHub 镜像，顺手把配置里的 `allow-lan` 改成了 `true`，结果忘了防火墙里 7890/7897 端口对着公网 `0.0.0.0` 全开，不到半天就被全网扫描器扫出来当成免费开放代理狂刷几百 GB 流量！在任何带公网 IP 的 Linux 服务器上，务必同时守住两条底线：配置文件里 `allow-lan: false`、`bind-address: 127.0.0.1`，并且在云厂商安全组和本机 `ufw` / `firewalld` 里严禁放行本地代理端口和 9090 控制端口。
+- **遇到高并发编译或批量下载突然变慢，先查文件描述符上限（`ulimit -n`）**：Linux 终端跑大型前端依赖安装、多线程爬虫或者同时拉几十个容器层时，代理核心瞬间会打开成千上万条并发连接；如果 `systemd` 服务里没配 `LimitNOFILE=65536`（默认往往只有 1024），你会看到日志里狂刷 `too many open files` 并伴随间歇性丢包。在 `/etc/systemd/system/mihomo.service` 的 `[Service]` 段补上一行 `LimitNOFILE=65536` 再重载服务，高并发稳定性立刻上一个台阶。
+- **排查国内宽带 IPv6 导致的“半通不通”**：现在国内家庭宽带和高校校园网普遍默认下发原生 IPv6 地址，而部分机场节点或老旧配置模板只处理了 IPv4 出口，导致 Linux 访问同时带 AAAA 记录的海外网站（如 GitHub、Google 或 Cloudflare 站点）时，系统优先尝试直连 IPv6 却卡在超时等待十几秒才回退 IPv4。如果你发现每次打开网页都要先白等十秒才突然秒开，检查 `mihomo` 配置里的 `ipv6: false` 与 `dns.ipv6: false` 是否关闭，或者在 `sing-box` 路由里明确配置 `strategy: prefer_ipv4`，页面首字节响应通常会立刻干脆利落很多。
+
+---
+
+## 十一、写给 Linux 用户的最后几句大实话
 
 在 Linux 世界里，代理工具从来不是什么“装完就玄学看运气”的黑盒。桌面端你想要开箱即用、和 Windows/macOS 保持完全一致的手感，直接上 **Clash Verge Rev**（`.deb` / `.rpm` 原生包优先于 AppImage）；服务器端、树莓派、软路由或低配开发机，老老实实拥抱原生 **`mihomo`** 或 **`sing-box`**，配合 `systemd` 托管、带合法性校验的定时订阅脚本、SSH 隧道管理的 Web 面板，以及干净克制的 `proxy_on/proxy_off` Shell 函数，整套体系轻到几乎感觉不到存在，却能在你需要拉代码、拉镜像、查文档的每一秒稳稳顶住。
 
