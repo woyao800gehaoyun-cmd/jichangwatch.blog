@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { buildBreadcrumbLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '全站搜索', href: '/search/' },
+];
+---
+
+<BaseLayout
+  title="全站搜索｜机场观察"
+  description="使用 Pagefind 检索机场观察全站内容，支持搜索中文关键词、品牌名称、代理协议、线路类型、客户端名称与教程正文。"
+  canonicalPath="/search/"
+  noindex={true}
+  pagefindIgnore={true}
+  jsonLd={[buildBreadcrumbLd(breadcrumbs)]}
+>
+  <section class="section section-dark" style="padding-block: 40px 44px;">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="section-kicker"><span class="idx">SEARCH</span> PAGEFIND 全站检索</div>
+      <h1 class="section-title" style="font-size: clamp(1.8rem, 3.4vw, 2.5rem);">全站搜索</h1>
+      <p class="section-desc">
+        支持中文关键词、机场品牌名称、协议（VLESS / Trojan / sing-box）、客户端（Clash Verge / 小火箭 / v2rayNG）及文章正文即时检索。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container" style="max-width: 900px;">
+      <div class="card-light">
+        <div id="pagefind-search"></div>
+        <noscript>
+          <p style="color: var(--ink-muted);">请开启浏览器 JavaScript 以使用全站实时搜索功能。</p>
+        </noscript>
+      </div>
+
+      <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <span style="font-size: 0.86rem; color: var(--ink-muted); font-weight: 700;">热门检索词：</span>
+        {['2026机场推荐', '2026梯子推荐', '中转机场', 'BGP机场', 'IPLC', '原生IP', 'VLESS', 'Clash Verge', 'Shadowrocket', 'v2rayNG', 'sing-box', '订阅失效'].map((kw) => (
+          <button
+            type="button"
+            class="tag tag-mono quick-search-kw"
+            data-kw={kw}
+            style="cursor: pointer;"
+          >
+            {kw}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <style is:global>
+    :root {
+      --pagefind-ui-scale: 0.95;
+      --pagefind-ui-primary: #e64d99;
+      --pagefind-ui-text: #25232b;
+      --pagefind-ui-background: #faf7f9;
+      --pagefind-ui-border: #e2dae0;
+      --pagefind-ui-tag: #ffd5e7;
+      --pagefind-ui-border-radius: 10px;
+      --pagefind-ui-font: var(--font-sans);
+    }
+  </style>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('pagefind-search');
+      if (!container) return;
+
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = () => {
+        if (typeof window.PagefindUI !== 'function') return;
+        const ui = new window.PagefindUI({
+          element: '#pagefind-search',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: '输入关键词：例如 2026机场推荐、IPLC、Clash Verge、Shadowrocket...',
+            clear_search: '清空',
+            load_more: '加载更多结果',
+            search_label: '全站搜索',
+            zero_results: '未找到与“[SEARCH_TERM]”相关的页面，可尝试更短的关键词。',
+            many_results: '找到 [COUNT] 条与“[SEARCH_TERM]”相关的结果',
+            one_result: '找到 1 条与“[SEARCH_TERM]”相关的结果',
+          },
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const initialQuery = params.get('q');
+        if (initialQuery) {
+          ui.triggerSearch(initialQuery);
+        }
+
+        document.querySelectorAll('.quick-search-kw').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const kw = btn.getAttribute('data-kw');
+            if (kw) ui.triggerSearch(kw);
+          });
+        });
+      };
+      script.onerror = () => {
+        container.innerHTML =
+          '<p style="margin:0;color:#5F5867;">搜索索引尚未生成（开发预览模式请先运行 <code>npm run build</code> 后使用 <code>npm run preview</code> 查看 Pagefind 索引）。</p>';
+      };
+      document.head.appendChild(script);
+    });
+  </script>
+</BaseLayout>

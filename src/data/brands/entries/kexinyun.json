@@ -1,0 +1,76 @@
+{
+  "name": "可信云",
+  "slug": "kexinyun",
+  "summary": "本期综合推荐位列第 6：月付小包 ¥15/月 60G 起步，基础版 ¥25/150G、标准版 ¥50/300G、专业版 ¥100/600G、旗舰版 ¥200/1.2T，在高流量上限（1.2T）与中档每 GB 成本上具备差异化优势。",
+  "registerUrl": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "promoCode": "kxy80",
+  "featuredPlanNote": "月付小包 ¥15/60G 起步，最高旗舰版给到 1.2T/月（打折前）",
+  "rankingReason": "全线 5 档月付流量给量充足（基础 ¥25 给 150G、旗舰 ¥200 给 1.2T），但缺少百元级限时年付小包与不限时流量包，综合计费灵活性略逊于前列，排第 6，非常值得重度月付用户作为核心备选。",
+  "reviewSlug": "kexinyun-review",
+  "plans": [
+    {
+      "name": "月付小包",
+      "price": "¥15 / 月（打折前）",
+      "traffic": "60G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "基础版",
+      "price": "¥25 / 月（打折前）",
+      "traffic": "150G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置",
+      "featured": true,
+      "notes": "¥25 档给到 150G，比常见 100G–130G 更充裕"
+    },
+    {
+      "name": "标准版",
+      "price": "¥50 / 月（打折前）",
+      "traffic": "300G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "专业版",
+      "price": "¥100 / 月（打折前）",
+      "traffic": "600G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "旗舰版",
+      "price": "¥200 / 月（打折前）",
+      "traffic": "1.2T",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置",
+      "notes": "六家中单月流量上限最高档（1.2T）"
+    }
+  ],
+  "lineTypes": [],
+  "protocols": [],
+  "clients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash", "sing-box"],
+  "ipTypes": [],
+  "highlights": [
+    "月付小包 ¥15/60G，高于同价位常见 50G",
+    "基础版 ¥25/150G、标准版 ¥50/300G、旗舰版 ¥200/1.2T，全线流量给量扎实",
+    "结算可填优惠码 kxy80"
+  ],
+  "bestFor": ["每月需要 150G-1.2T 稳定大流量的月付用户", "4K 流媒体、多设备家庭共享或频繁拉取镜像的开发者"],
+  "pros": [
+    "同价位下流量给量在纯月付品牌中表现扎实（¥15/60G、¥25/150G、¥50/300G）",
+    "旗舰版 1.2T 月流量是六家中最高的大流量档位",
+    "支持优惠码 kxy80 降低折后支出"
+  ],
+  "cons": [
+    "暂未提供百元内限时年付小包或一次性不限时流量包",
+    "对于极轻度长周期留底用户，年化门槛不如光年梯（¥89/年）与极连云（¥96/年）"
+  ],
+  "dataSource": "项目提供品牌资料与套餐报价（打折前价格）",
+  "verificationStatus": "部分核验",
+  "lastVerifiedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "recommended": true,
+  "ctaEnabled": true,
+  "displayOrder": 6
+}

@@ -1,0 +1,212 @@
+---
+import '@styles/global.css';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import { SITE } from '@data/site';
+import { buildCanonical, buildOrganizationLd, buildWebSiteLd } from '@utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  publishedAt?: string;
+  updatedAt?: string;
+  jsonLd?: Record<string, unknown>[];
+  pagefindIgnore?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  ogType = 'website',
+  publishedAt,
+  updatedAt,
+  jsonLd = [],
+  pagefindIgnore = false,
+} = Astro.props;
+
+const canonicalUrl = buildCanonical(canonicalPath);
+const ogImageUrl = `${SITE.url}${SITE.ogImage}`;
+const allSchemas = [
+  buildOrganizationLd(),
+  buildWebSiteLd(),
+  ...jsonLd.filter(Boolean),
+];
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.brandName} RSS`} href="/rss.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={SITE.brandName} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    {publishedAt && <meta property="article:published_time" content={publishedAt} />}
+    {updatedAt && <meta property="article:modified_time" content={updatedAt} />}
+
+    <!-- Twitter / Edge Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts (Noto Sans SC + JetBrains Mono with graceful system fallback) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <Header />
+    <main id="main-content" data-pagefind-body={!pagefindIgnore ? '' : undefined}>
+      <slot />
+    </main>
+    <Footer />
+    <button
+      type="button"
+      id="backToTop"
+      class="back-to-top"
+      aria-label="返回顶部"
+      title="返回顶部"
+    >
+      ↑
+    </button>
+    <div id="sweetToast" class="sweet-toast" role="status" aria-live="polite"></div>
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('backToTop');
+        if (btn) {
+          const onScroll = () => {
+            btn.classList.toggle('is-visible', window.scrollY > 380);
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          btn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        // Global Sweet Signal Toast helper
+        let toastTimer = null;
+        window.showSweetToast = (msg) => {
+          const el = document.getElementById('sweetToast');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('is-show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.classList.remove('is-show'), 2200);
+        };
+
+        // Mini Sweet Confetti Burst on promo copy
+        window.spawnSweetConfetti = (x, y) => {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const colors = ['#FF75B7', '#FFD5E7', '#B8A5C6', '#FAF7F9'];
+          for (let i = 0; i < 14; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'sweet-confetti';
+            dot.style.left = x + 'px';
+            dot.style.top = y + 'px';
+            dot.style.background = colors[i % colors.length];
+            document.body.appendChild(dot);
+            const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
+            const dist = 34 + Math.random() * 42;
+            const dx = Math.cos(angle) * dist;
+            const dy = Math.sin(angle) * dist - 18;
+            dot.animate(
+              [
+                { transform: 'translate(0,0) scale(1)', opacity: 1 },
+                { transform: `translate(${dx}px, ${dy}px) scale(0.2)`, opacity: 0 },
+              ],
+              { duration: 540 + Math.random() * 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            ).onfinish = () => dot.remove();
+          }
+        };
+
+        // One-click copy promo code anywhere on site
+        document.addEventListener('click', async (e) => {
+          const target = e.target.closest('[data-copy-promo]');
+          if (!target) return;
+          const code = target.getAttribute('data-copy-promo');
+          const brand = target.getAttribute('data-brand-name') || '';
+          if (!code) return;
+          try {
+            if (navigator.clipboard) {
+              await navigator.clipboard.writeText(code);
+            }
+          } catch {
+            // fallback ignored
+          }
+          const origHtml = target.innerHTML;
+          target.classList.add('is-copied');
+          target.textContent = `✓ 已复制 ${code}`;
+          if (window.spawnSweetConfetti) {
+            window.spawnSweetConfetti(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+          }
+          if (window.showSweetToast) {
+            window.showSweetToast(`${brand ? brand + ' ' : ''}优惠码 ${code} 已复制，结算时粘贴即可`);
+          }
+          setTimeout(() => {
+            target.classList.remove('is-copied');
+            target.innerHTML = origHtml;
+          }, 1800);
+        });
+
+        // Subtle 3D Magnetic Tilt on desktop cards
+        if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.querySelectorAll('.tilt-card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+              const r = card.getBoundingClientRect();
+              const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+              const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+              card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+            });
+            card.addEventListener('pointerleave', () => {
+              card.style.transform = '';
+            });
+          });
+        }
+
+        // Subtle scroll reveal for elements marked .js-reveal
+        const revealEls = Array.from(document.querySelectorAll('.js-reveal'));
+        if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+          );
+          revealEls.forEach((el) => io.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-revealed'));
+        }
+      })();
+    </script>
+  </body>
+</html>

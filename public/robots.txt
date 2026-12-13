@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /pagefind/
+
+Sitemap: https://jichangwatch.blog/sitemap-index.xml
+Sitemap: https://jichangwatch.blog/sitemap-0.xml

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '免责声明', href: '/disclaimer/' },
+];
+---
+
+<BaseLayout
+  title="免责声明｜机场观察"
+  description="机场观察（jichangwatch.blog）关于第三方服务独立性、价格变动、合规使用与非承诺排名的免责声明。"
+  canonicalPath="/disclaimer/"
+  jsonLd={[buildBreadcrumbLd(breadcrumbs)]}
+>
+  <section class="section section-dark" style="padding-block: 42px 46px;">
+    <div class="container" style="max-width: 860px;">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="section-kicker"><span class="idx">LEGAL</span> DISCLAIMER</div>
+      <h1 class="section-title">免责声明</h1>
+      <p class="section-desc">最近核验日期：{SITE.lastUpdated}</p>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container" style="max-width: 860px;">
+      <div class="article-card prose">
+        <h2>1. 信息观察属性</h2>
+        <p>
+          机场观察（jichangwatch.blog）仅作为行业信息观察与技术知识整理站点，不直接运营任何代理服务器节点，也不参与任何第三方服务商的账户管理、充值结算或售后履约。
+        </p>
+        <h2>2. 网络表现个体差异</h2>
+        <p>
+          代理服务的延迟、丢包与带宽表现高度依赖您所在地区的宽带运营商、路由器环境、本地设备配置与高峰期国际出口状况。本站内容不构成对任何速度、稳定性或长期可用性的保证。
+        </p>
+        <h2>3. 消费风险提示</h2>
+        <p>
+          在购买任何第三方网络服务前，请优先选择短周期（例如月付）进行小额验证，切勿在未充分核验前一次性投入大额长周期费用，并妥善保管个人账户与订阅链接。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { getAllBrands } from '@data/brands';
+import { getCollection } from 'astro:content';
+import { SITE } from '@data/site';
+import { buildBreadcrumbLd } from '@utils/seo';
+
+const brands = getAllBrands();
+const articles = await getCollection('articles');
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '更新记录', href: '/changelog/' },
+];
+---
+
+<BaseLayout
+  title="资料与内容更新记录｜机场观察"
+  description="记录机场观察（jichangwatch.blog）的站点版本迭代、品牌资料核验变更与专题文章修订日志。"
+  canonicalPath="/changelog/"
+  jsonLd={[buildBreadcrumbLd(breadcrumbs)]}
+>
+  <section class="section section-dark" style="padding-block: 42px 46px;">
+    <div class="container" style="max-width: 860px;">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="section-kicker"><span class="idx">LOG</span> EDITORIAL CHANGELOG</div>
+      <h1 class="section-title">资料与内容更新记录</h1>
+      <p class="section-desc">公开透明记录全站架构上线、专题修订与品牌档案核验动态。</p>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container" style="max-width: 860px; display: grid; gap: 20px;">
+      <div class="card-light">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px;">
+          <span class="tag tag-pink">V1.0 正式建站</span>
+          <span class="tag tag-mono">{SITE.lastUpdated}</span>
+        </div>
+        <h2 style="margin: 0 0 10px; font-size: 1.24rem; font-weight: 800; color: var(--ink-dark);">
+          机场观察（jichangwatch.blog）V1.0 全站上线构建
+        </h2>
+        <ul style="margin: 0; padding-left: 1.3em; display: grid; gap: 6px; font-size: 0.94rem;">
+          <li>上线 Sweet Signal / Editorial Watch（甜酷粉 × 炭黑 × 奶油白）原创视觉体系与全响应式布局。</li>
+          <li>建立可扩展动态机场品牌数据库（当前已入库 {brands.length} 家，支持无限扩展与自动生成详情页、排行榜及对比工具）。</li>
+          <li>发布 {articles.length} 篇独立原创专题与实操教程，覆盖 2026机场推荐、2026梯子推荐、线路图鉴、IP 类型、代理协议百科、五大系统客户端中心与故障排查。</li>
+          <li>完成 Pagefind 中文全站搜索、Sitemap、RSS、JSON-LD 结构化数据、Bing IndexNow 接入准备与 Cloudflare Pages 部署配置。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '服务条款', href: '/terms/' },
+];
+---
+
+<BaseLayout
+  title="服务条款｜机场观察"
+  description="访问与使用机场观察（jichangwatch.blog）内容的条款与版权使用说明。"
+  canonicalPath="/terms/"
+  jsonLd={[buildBreadcrumbLd(breadcrumbs)]}
+>
+  <section class="section section-dark" style="padding-block: 42px 46px;">
+    <div class="container" style="max-width: 860px;">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="section-kicker"><span class="idx">LEGAL</span> TERMS OF USE</div>
+      <h1 class="section-title">服务条款</h1>
+      <p class="section-desc">生效与最近核验日期：{SITE.lastUpdated}</p>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container" style="max-width: 860px;">
+      <div class="article-card prose">
+        <h2>1. 内容用途与合规提示</h2>
+        <p>
+          机场观察提供的全部文章、技术图解、客户端教程与品牌资料均用于网络技术知识科普与信息参考。访问者在使用任何网络工具与服务时，应自行了解并遵守所在地适用的法律法规。
+        </p>
+        <h2>2. 原创内容版权</h2>
+        <p>
+          本站原创文章、专题整理、结构化表格与视觉设计版权归机场观察所有。欢迎在注明出处并保留原链接（<code>https://jichangwatch.blog/</code>）的前提下进行合理引用；未经许可，禁止整站抓取、镜像搬运或去除署名进行商业二次分发。
+        </p>
+        <h2>3. 资料时效性与变更</h2>
+        <p>
+          网络服务套餐、价格、协议支持与软件维护状态均可能随时变化。本站会尽力标注核验日期并持续修订，但不对第三方服务的实时变动承担担保责任。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

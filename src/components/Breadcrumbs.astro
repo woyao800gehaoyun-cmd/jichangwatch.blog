@@ -1,0 +1,25 @@
+---
+import type { BreadcrumbItem } from '@utils/seo';
+
+interface Props {
+  items: BreadcrumbItem[];
+  dark?: boolean;
+}
+
+const { items, dark = false } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="面包屑导航" style={dark ? 'color: var(--ink-on-dark-muted);' : undefined}>
+  {items.map((item, index) => (
+    <>
+      {index > 0 && <span class="sep" aria-hidden="true">/</span>}
+      {index === items.length - 1 ? (
+        <span aria-current="page" style={dark ? 'color: var(--accent-sakura);' : 'color: var(--ink-dark); font-weight: 600;'}>
+          {item.name}
+        </span>
+      ) : (
+        <a href={item.href}>{item.name}</a>
+      )}
+    </>
+  ))}
+</nav>

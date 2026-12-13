@@ -1,0 +1,76 @@
+{
+  "name": "光年梯",
+  "slug": "guangnianti",
+  "summary": "本期综合推荐位列第 1：打折前基础月付 ¥18/月即给到 120G 流量，同时提供 ¥89/年（每月 50G）的限时年付小包，在入门门槛、月付单价与轻度年付成本之间取得了最均衡的表现。",
+  "registerUrl": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+  "promoCode": "GNT80",
+  "featuredPlanNote": "首推：限时年付小包 ¥89/年（每月 50G，打折前）",
+  "rankingReason": "同价位 ¥18 基础月付给到 120G（高于同档 100G 常见配置），叠加 ¥89/年 限时年付小包与优惠码 GNT80，无论轻度长期留底还是日常主力月付都最具性价比，综合排第 1。",
+  "reviewSlug": "guangnianti-review",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "price": "¥18 / 月（打折前）",
+      "traffic": "120G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "晋级版",
+      "price": "¥34 / 月（打折前）",
+      "traffic": "220G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "专业版",
+      "price": "¥68 / 月（打折前）",
+      "traffic": "450G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "至尊版",
+      "price": "¥130 / 月（打折前）",
+      "traffic": "待核验",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置",
+      "notes": "具体月流量额度以官网结算页实时标注为准"
+    },
+    {
+      "name": "限时年付小包",
+      "price": "¥89 / 年（打折前）",
+      "traffic": "50G / 月",
+      "billingCycle": "yearly",
+      "trafficCycle": "每月重置",
+      "featured": true,
+      "notes": "首推套餐，折合月均成本极低，适合轻度常驻与备用"
+    }
+  ],
+  "lineTypes": [],
+  "protocols": [],
+  "clients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash", "sing-box"],
+  "ipTypes": [],
+  "highlights": [
+    "首推限时年付小包：打折前 ¥89/年，每月 50G",
+    "基础月付 ¥18/月含 120G，起步流量比同价位更宽裕",
+    "结算可填优惠码 GNT80 享折后价"
+  ],
+  "bestFor": ["追求年付低门槛常驻的用户", "每月 100G-450G 的日常办公与流媒体用户", "想用较低月付先试错的新手"],
+  "pros": [
+    "¥89/年限时年付小包折算下来极具吸引力，试错与长期持有压力都很小",
+    "¥18 基础月付直接给到 120G，日常查阅资料与轻中度视频完全够用",
+    "月付阶梯从 120G、220G 到 450G 过渡平顺，方便按需升级"
+  ],
+  "cons": [
+    "至尊版具体月流量额度需在官网下单前二次核对",
+    "未提供一次性不限时流量包，极低频偶发用户更适合看极连云的不限时档"
+  ],
+  "dataSource": "项目提供品牌资料与套餐报价（打折前价格）",
+  "verificationStatus": "部分核验",
+  "lastVerifiedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "recommended": true,
+  "ctaEnabled": true,
+  "displayOrder": 1
+}

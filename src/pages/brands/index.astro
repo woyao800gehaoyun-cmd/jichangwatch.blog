@@ -1,0 +1,171 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import BrandCard from '@components/BrandCard.astro';
+import BrandEmptyState from '@components/BrandEmptyState.astro';
+import { getAllBrands } from '@data/brands';
+import { buildBreadcrumbLd, buildItemListLd } from '@utils/seo';
+
+const brands = getAllBrands();
+const lineOptions = ['中转', 'BGP', '直连', 'IPLC', 'IEPL'];
+const protocolOptions = ['SS', 'SSR', 'V2Ray', 'Trojan', 'VLESS', 'sing-box'];
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌观察', href: '/brands/' },
+];
+
+const schemas: Record<string, unknown>[] = [buildBreadcrumbLd(breadcrumbs)];
+const listLd = buildItemListLd({
+  name: '机场观察品牌库',
+  description: '机场观察结构化品牌资料与核验档案列表',
+  items: brands.map((b) => ({
+    name: b.name,
+    url: `/brands/${b.slug}/`,
+    description: b.summary,
+  })),
+});
+if (listLd) schemas.push(listLd);
+---
+
+<BaseLayout
+  title="机场品牌库与资料观察｜机场观察"
+  description="机场观察可扩展品牌数据库，按线路类型、代理协议、套餐计费周期与核验状态归档机场品牌资料，所有关键信息标注资料来源与最近核验日期。"
+  canonicalPath="/brands/"
+  jsonLd={schemas}
+>
+  <section class="section section-dark" style="padding-block: 44px 48px;">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="section-kicker"><span class="idx">BRD-DB</span> 品牌资料数据库</div>
+      <h1 class="section-title" style="font-size: clamp(1.9rem, 3.6vw, 2.7rem);">
+        机场品牌观察库
+      </h1>
+      <p class="section-desc" style="max-width: 720px;">
+        统一数据源驱动的品牌档案库。每家入库品牌均按 24 项标准字段记录套餐结构、线路类型、支持协议、客户端兼容与最近核验日期，新增品牌自动扩展详情页、排行榜与对比工具。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;">
+        <span class="tag tag-pink">当前已核验入库：{brands.length} 家</span>
+        <a href="/compare/" class="tag tag-mono">前往品牌横向对比 →</a>
+        <a href="/ranking/" class="tag tag-mono">查看机场排行榜 →</a>
+        <a href="/plans/" class="tag tag-mono">查看套餐价格观察 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      {brands.length > 0 ? (
+        <>
+          <div
+            style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px 20px; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 12px; margin-bottom: 24px;"
+          >
+            <span style="font-weight: 700; font-size: 0.88rem; color: var(--ink-dark);">快速筛选：</span>
+            <select id="filterLine" aria-label="按线路类型筛选" style="padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-light); background: var(--bg-cream);">
+              <option value="">全部线路类型</option>
+              {lineOptions.map((opt) => <option value={opt}>{opt}</option>)}
+            </select>
+            <select id="filterProtocol" aria-label="按协议筛选" style="padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-light); background: var(--bg-cream);">
+              <option value="">全部代理协议</option>
+              {protocolOptions.map((opt) => <option value={opt}>{opt}</option>)}
+            </select>
+            <select id="filterCycle" aria-label="按计费周期筛选" style="padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-light); background: var(--bg-cream);">
+              <option value="">全部计费周期</option>
+              <option value="monthly">支持月付</option>
+              <option value="yearly">支持年付</option>
+              <option value="one-time">支持一次性流量包</option>
+            </select>
+          </div>
+
+          <div class="grid-3" id="brandGrid">
+            {brands.map((brand, idx) => (
+              <div
+                class="brand-filter-item"
+                data-lines={brand.lineTypes.join(',')}
+                data-protocols={brand.protocols.join(',')}
+                data-cycles={brand.plans.map((p) => p.billingCycle).join(',')}
+              >
+                <BrandCard brand={brand} index={idx} />
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <BrandEmptyState context="机场品牌库" />
+      )}
+
+      <div style="margin-top: 44px;">
+        <h2 style="margin: 0 0 14px; font-size: 1.35rem; font-weight: 800; color: var(--ink-dark);">
+          品牌观察标准字段说明
+        </h2>
+        <p style="margin: 0 0 18px; color: var(--ink-muted); font-size: 0.94rem;">
+          所有进入机场观察数据库的品牌均采用同一套结构化字段，避免营销话术干扰判断：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>观测维度</th>
+                <th>包含字段</th>
+                <th>核验与展示原则</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>基础档案</strong></td>
+                <td>品牌名称、品牌标识、品牌简介、官方网站、注册链接</td>
+                <td>注册链接原样保存，不篡改参数；未获核验前不标注官方合作或第三方归属</td>
+              </tr>
+              <tr>
+                <td><strong>套餐结构</strong></td>
+                <td>套餐列表、套餐价格、流量额度、计费周期、流量周期</td>
+                <td>统一按“月付 → 年付 → 一次性”排序，价格变动需更新核验日期</td>
+              </tr>
+              <tr>
+                <td><strong>技术属性</strong></td>
+                <td>线路类型、支持协议、支持客户端、IP 类型</td>
+                <td>仅记录可验证的协议与线路说明，缺少资料时明确显示“待核验”</td>
+              </tr>
+              <tr>
+                <td><strong>编辑研判</strong></td>
+                <td>服务特点、适用人群、优势、局限性</td>
+                <td>同时列出优势与局限性，不虚构测速数字与主观跑分</td>
+              </tr>
+              <tr>
+                <td><strong>溯源机制</strong></td>
+                <td>资料来源、核验状态、最近核验日期、更新时间</td>
+                <td>每条记录可追溯核验时间，便于读者判断资料时效性</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const lineSel = document.getElementById('filterLine');
+      const protoSel = document.getElementById('filterProtocol');
+      const cycleSel = document.getElementById('filterCycle');
+      const items = Array.from(document.querySelectorAll('.brand-filter-item'));
+      if (!lineSel || !protoSel || !cycleSel || items.length === 0) return;
+
+      const apply = () => {
+        const l = lineSel.value.toLowerCase();
+        const p = protoSel.value.toLowerCase();
+        const c = cycleSel.value.toLowerCase();
+        items.forEach((el) => {
+          const lines = (el.getAttribute('data-lines') || '').toLowerCase();
+          const protos = (el.getAttribute('data-protocols') || '').toLowerCase();
+          const cycles = (el.getAttribute('data-cycles') || '').toLowerCase();
+          const ok = (!l || lines.includes(l)) && (!p || protos.includes(p)) && (!c || cycles.includes(c));
+          el.style.display = ok ? '' : 'none';
+        });
+      };
+      lineSel.addEventListener('change', apply);
+      protoSel.addEventListener('change', apply);
+      cycleSel.addEventListener('change', apply);
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,394 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { CATEGORIES, type ArticleCategory } from '@data/categories';
+import { SITE } from '@data/site';
+import {
+  buildArticleLd,
+  buildBreadcrumbLd,
+  buildCanonical,
+  buildFaqLd,
+  buildHowToLd,
+} from '@utils/seo';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface RelatedItem {
+  slug: string;
+  title: string;
+  category: ArticleCategory;
+  description: string;
+}
+
+interface Props {
+  slug: string;
+  title: string;
+  seoTitle?: string;
+  description: string;
+  category: ArticleCategory;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  directAnswer: string;
+  publishedAt: string;
+  updatedAt: string;
+  readingMinutes: number;
+  charCount: number;
+  headings: Heading[];
+  faq: { question: string; answer: string }[];
+  howToSteps: { name: string; text: string }[];
+  references: { title: string; note?: string; url?: string }[];
+  historicalNote?: string;
+  relatedArticles: RelatedItem[];
+  prevArticle?: { slug: string; title: string } | null;
+  nextArticle?: { slug: string; title: string } | null;
+}
+
+const {
+  slug,
+  title,
+  seoTitle,
+  description,
+  category,
+  primaryKeyword,
+  secondaryKeywords,
+  directAnswer,
+  publishedAt,
+  updatedAt,
+  readingMinutes,
+  charCount,
+  headings,
+  faq,
+  howToSteps,
+  references,
+  historicalNote,
+  relatedArticles,
+  prevArticle,
+  nextArticle,
+} = Astro.props;
+
+const cat = CATEGORIES[category];
+const pagePath = `/articles/${slug}/`;
+const canonicalUrl = buildCanonical(pagePath);
+const finalTitle = seoTitle ?? `${title}｜${SITE.brandName}`;
+
+const breadcrumbItems = [
+  { name: '首页', href: '/' },
+  { name: cat.shortName, href: cat.href },
+  { name: title, href: pagePath },
+];
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const schemas: Record<string, unknown>[] = [
+  buildBreadcrumbLd(breadcrumbItems),
+  buildArticleLd({
+    title,
+    description,
+    url: canonicalUrl,
+    publishedAt,
+    updatedAt,
+    section: cat.name,
+    keywords: [primaryKeyword, ...secondaryKeywords],
+  }),
+];
+
+const faqLd = buildFaqLd(faq);
+if (faqLd) schemas.push(faqLd);
+
+const howToLd = buildHowToLd({
+  name: title,
+  description,
+  steps: howToSteps,
+});
+if (howToLd) schemas.push(howToLd);
+---
+
+<BaseLayout
+  title={finalTitle}
+  description={description}
+  canonicalPath={pagePath}
+  ogType="article"
+  publishedAt={publishedAt}
+  updatedAt={updatedAt}
+  jsonLd={schemas}
+>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <div class="container article-shell">
+    <!-- Left Sticky TOC (Desktop) -->
+    <aside class="article-toc-desktop" aria-label="文章目录">
+      <div class="toc-title">目录导航 / TOC</div>
+      {tocHeadings.length > 0 ? (
+        <ul class="toc-list" id="desktopTocList">
+          {tocHeadings.map((h) => (
+            <li>
+              <a href={`#${h.slug}`} class={`toc-link depth-${h.depth}`} data-toc-target={h.slug}>
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p style="font-size: 0.82rem; color: var(--ink-muted); margin: 0;">本文暂无二级目录</p>
+      )}
+    </aside>
+
+    <!-- Main Article Column -->
+    <article class="article-main">
+      <Breadcrumbs items={breadcrumbItems} />
+
+      <div class="article-card">
+        <header class="article-header">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <a href={cat.href} class="tag tag-pink">{cat.name}</a>
+            <span class="tag tag-mono">{cat.code}</span>
+            <span class="tag tag-mono">关键词：{primaryKeyword}</span>
+          </div>
+
+          <h1 class="article-h1">{title}</h1>
+
+          <div class="article-meta">
+            <span>发布：{publishedAt}</span>
+            <span>更新：{updatedAt}</span>
+            <span>约 {charCount.toLocaleString('zh-CN')} 字</span>
+            <span>预计阅读 {readingMinutes} 分钟</span>
+            <button
+              type="button"
+              id="copyArticleLink"
+              class="tag tag-mono"
+              style="cursor: pointer;"
+              data-share-url={canonicalUrl}
+            >
+              复制文章链接
+            </button>
+          </div>
+        </header>
+
+        {historicalNote && (
+          <div
+            style="margin-bottom: 20px; padding: 14px 18px; border-radius: 10px; background: rgba(184, 165, 198, 0.16); border: 1px solid rgba(184, 165, 198, 0.5); font-size: 0.9rem; color: var(--ink-dark);"
+          >
+            <strong>历史状态说明：</strong>{historicalNote}
+          </div>
+        )}
+
+        <!-- Direct Answer (GEO / AEO) -->
+        <section class="direct-answer-box" aria-label="核心结论速览">
+          <div class="direct-answer-label">DIRECT ANSWER · 核心结论</div>
+          <p>{directAnswer}</p>
+        </section>
+
+        <!-- Mobile Collapsible TOC -->
+        {tocHeadings.length > 0 && (
+          <details class="article-toc-mobile">
+            <summary style="cursor: pointer; font-weight: 700; font-size: 0.92rem; color: var(--ink-dark);">
+              展开文章目录（{tocHeadings.length} 节）
+            </summary>
+            <ul class="toc-list" style="margin-top: 12px;">
+              {tocHeadings.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`} class={`toc-link depth-${h.depth}`}>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <!-- Markdown Body -->
+        <div class="prose">
+          <slot />
+        </div>
+
+        <!-- FAQ Section -->
+        {faq.length > 0 && (
+          <section style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border-light);">
+            <h2 style="margin: 0 0 18px; font-size: 1.4rem; font-weight: 800; color: var(--ink-dark);">
+              常见问题（FAQ）
+            </h2>
+            <div class="faq-list">
+              {faq.map((item) => (
+                <details class="faq-item">
+                  <summary>{item.question}</summary>
+                  <div class="faq-answer">{item.answer}</div>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- References -->
+        {references.length > 0 && (
+          <section style="margin-top: 34px; padding: 18px 20px; border-radius: 12px; background: var(--bg-cream); border: 1px solid var(--border-light);">
+            <h2 style="margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: var(--ink-dark);">
+              参考资料与核验依据
+            </h2>
+            <ul style="margin: 0; padding-left: 1.3em; font-size: 0.88rem; color: var(--ink-muted); display: grid; gap: 6px;">
+              {references.map((ref) => (
+                <li>
+                  {ref.url ? (
+                    <a href={ref.url} target="_blank" rel="noopener noreferrer" style="color: var(--accent-pink-strong); text-decoration: underline;">
+                      {ref.title}
+                    </a>
+                  ) : (
+                    <strong style="color: var(--ink-dark);">{ref.title}</strong>
+                  )}
+                  {ref.note && <span> — {ref.note}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <!-- Article Footer Meta -->
+        <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border-light); font-size: 0.84rem; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;">
+          <span>最后更新时间：{updatedAt}</span>
+          <span>
+            发现资料过时或描述偏差？<a href="/corrections/" style="color: var(--accent-pink-strong); text-decoration: underline;">提交内容纠错</a>
+          </span>
+        </div>
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      {(prevArticle || nextArticle) && (
+        <nav
+          aria-label="上下篇阅读"
+          style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;"
+        >
+          {prevArticle ? (
+            <a href={`/articles/${prevArticle.slug}/`} class="card-light" style="padding: 16px;">
+              <span style="font-size: 0.76rem; font-family: var(--font-mono); color: var(--ink-muted);">← 上一篇</span>
+              <span style="font-weight: 700; color: var(--ink-dark); margin-top: 4px; font-size: 0.94rem;">
+                {prevArticle.title}
+              </span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {nextArticle ? (
+            <a href={`/articles/${nextArticle.slug}/`} class="card-light" style="padding: 16px; text-align: right;">
+              <span style="font-size: 0.76rem; font-family: var(--font-mono); color: var(--ink-muted);">下一篇 →</span>
+              <span style="font-weight: 700; color: var(--ink-dark); margin-top: 4px; font-size: 0.94rem;">
+                {nextArticle.title}
+              </span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
+    </article>
+
+    <!-- Right Sidebar -->
+    <aside class="article-sidebar-right" aria-label="相关阅读与观察入口">
+      <div class="sidebar-box-dark">
+        <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-pink); letter-spacing: 0.08em;">
+          EDITORIAL WATCH
+        </div>
+        <div style="font-weight: 800; font-size: 1.05rem; margin: 6px 0 8px;">机场观察工具入口</div>
+        <p style="margin: 0 0 14px; font-size: 0.84rem; color: var(--ink-on-dark-muted); line-height: 1.6;">
+          结合品牌数据库、套餐结构与多品牌横向对比，更客观地判断机场是否契合你的网络场景。
+        </p>
+        <div style="display: grid; gap: 8px;">
+          <a href="/brands/" class="btn btn-pink" style="padding: 9px 14px; font-size: 0.86rem;">查看机场品牌库</a>
+          <a href="/compare/" class="btn btn-outline-light" style="padding: 9px 14px; font-size: 0.86rem;">品牌横向对比</a>
+        </div>
+      </div>
+
+      {relatedArticles.length > 0 && (
+        <div class="sidebar-box">
+          <div class="toc-title">相关阅读</div>
+          <div style="display: grid; gap: 12px;">
+            {relatedArticles.map((rel) => (
+              <a
+                href={`/articles/${rel.slug}/`}
+                style="display: block; padding-bottom: 10px; border-bottom: 1px solid var(--border-light);"
+              >
+                <div style="font-size: 0.74rem; color: var(--accent-pink-strong); font-weight: 700;">
+                  {CATEGORIES[rel.category].shortName}
+                </div>
+                <div style="font-size: 0.9rem; font-weight: 700; color: var(--ink-dark); line-height: 1.45; margin-top: 2px;">
+                  {rel.title}
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="sidebar-box">
+        <div class="toc-title">全站主题通道</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+          <a href="/recommendations/" class="tag tag-mono">2026机场推荐</a>
+          <a href="/lines/" class="tag tag-mono">线路图鉴</a>
+          <a href="/ip-types/" class="tag tag-mono">IP类型</a>
+          <a href="/protocols/" class="tag tag-mono">协议百科</a>
+          <a href="/clients/" class="tag tag-mono">客户端中心</a>
+          <a href="/troubleshooting/" class="tag tag-mono">故障排查</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script is:inline>
+    (() => {
+      // Reading progress bar
+      const bar = document.getElementById('readingProgress');
+      const updateProgress = () => {
+        if (!bar) return;
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+        bar.style.width = pct + '%';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Active TOC highlight
+      const tocLinks = Array.from(document.querySelectorAll('#desktopTocList a[data-toc-target]'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const targets = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('data-toc-target') || ''))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.id;
+                tocLinks.forEach((link) => {
+                  link.classList.toggle('is-active', link.getAttribute('data-toc-target') === id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-90px 0px -70% 0px', threshold: 0 }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      // Copy share link
+      const copyBtn = document.getElementById('copyArticleLink');
+      if (copyBtn && navigator.clipboard) {
+        copyBtn.addEventListener('click', async () => {
+          const url = copyBtn.getAttribute('data-share-url') || window.location.href;
+          try {
+            await navigator.clipboard.writeText(url);
+            const old = copyBtn.textContent;
+            copyBtn.textContent = '已复制链接';
+            setTimeout(() => {
+              copyBtn.textContent = old;
+            }, 1800);
+          } catch {
+            // ignore clipboard permission errors
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

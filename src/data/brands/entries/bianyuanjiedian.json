@@ -1,0 +1,45 @@
+{
+  "name": "边缘节点",
+  "slug": "bianyuanjiedian",
+  "summary": "本期综合推荐位列第 5：基础月付套餐明确标注为 ¥25/月 100G（打折前），结构克制简洁，适合不需要复杂多档位、只想固定月付 100G 的稳定型用户。",
+  "registerUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "promoCode": "xk808",
+  "featuredPlanNote": "基础套餐 ¥25/月 100G（打折前），叠加优惠码 xk808",
+  "rankingReason": "基础月付定位清晰（¥25/100G），但当前已核验套餐档位相对单一且起步门槛高于 ¥15–¥18 的前四家，更适合追求简单月付的特定人群，综合排第 5。",
+  "reviewSlug": "bianyuanjiedian-review",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "price": "¥25 / 月（打折前）",
+      "traffic": "100G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置",
+      "featured": true,
+      "notes": "其他高阶或年付档位以官网实时页面为准"
+    }
+  ],
+  "lineTypes": [],
+  "protocols": [],
+  "clients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash", "sing-box"],
+  "ipTypes": [],
+  "highlights": [
+    "基础月付 ¥25/月 100G，定价透明直接",
+    "结算可填优惠码 xk808"
+  ],
+  "bestFor": ["每月稳定消耗 80G-100G 左右、偏好简单月付结构的个人用户", "作为多机场方案中的补充备用线"],
+  "pros": [
+    "套餐规则直观，¥25/月 100G 没有复杂套路",
+    "支持优惠码 xk808 降低实际月付成本"
+  ],
+  "cons": [
+    "起步价 ¥25/月高于前四家的 ¥15–¥18 入门档",
+    "目前已核验的公开套餐梯度较少，大流量或年付选项需进入官网进一步确认"
+  ],
+  "dataSource": "项目提供品牌资料与套餐报价（打折前价格）",
+  "verificationStatus": "部分核验",
+  "lastVerifiedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "recommended": true,
+  "ctaEnabled": true,
+  "displayOrder": 5
+}

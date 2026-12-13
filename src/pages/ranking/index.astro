@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import BrandCard from '@components/BrandCard.astro';
+import BrandEmptyState from '@components/BrandEmptyState.astro';
+import { getAllBrands, getBrandsByBillingCycle, getBrandsByLineType } from '@data/brands';
+import { buildBreadcrumbLd } from '@utils/seo';
+
+const allBrands = getAllBrands();
+const views = [
+  { id: 'all', label: '综合推荐', items: allBrands },
+  { id: 'monthly', label: '月付套餐', items: getBrandsByBillingCycle('monthly') },
+  { id: 'yearly', label: '年付套餐', items: getBrandsByBillingCycle('yearly') },
+  { id: 'transit', label: '中转线路', items: getBrandsByLineType('中转') },
+  { id: 'bgp', label: 'BGP线路', items: getBrandsByLineType('BGP') },
+  { id: 'direct', label: '直连线路', items: getBrandsByLineType('直连') },
+  { id: 'clients', label: '客户端兼容性', items: allBrands.filter((b) => b.clients.length >= 3) },
+];
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场排行榜', href: '/ranking/' },
+];
+---
+
+<BaseLayout
+  title="2026机场排行榜与分类观察｜机场观察"
+  description="按综合推荐、月付套餐、年付套餐、中转线路、BGP线路、直连线路与客户端兼容性整理的2026机场排行榜，公开编辑筛选标准，不虚构性能测速排名。"
+  canonicalPath="/ranking/"
+  jsonLd={[buildBreadcrumbLd(breadcrumbs)]}
+>
+  <section class="section section-dark" style="padding-block: 44px 48px;">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="section-kicker"><span class="idx">RANK-2026</span> 编辑观察榜</div>
+      <h1 class="section-title" style="font-size: clamp(1.9rem, 3.6vw, 2.7rem);">
+        2026 机场排行榜
+      </h1>
+      <p class="section-desc" style="max-width: 740px;">
+        机场观察排行榜基于已核验的套餐结构、线路形态与客户端兼容性进行分类整理。展示顺序遵循公开编辑与商业披露规则，<strong>不等于实时性能测速排名</strong>；缺乏真实数据时绝不虚构榜单名次。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px;" role="tablist" aria-label="排行榜分类">
+        {views.map((v, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class={idx === 0 ? 'btn btn-dark rank-tab' : 'btn btn-outline-dark rank-tab'}
+            data-rank-tab={v.id}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            style="padding: 8px 16px; font-size: 0.88rem;"
+          >
+            {v.label}（{v.items.length}）
+          </button>
+        ))}
+      </div>
+
+      {views.map((v, idx) => (
+        <div class="rank-panel" data-rank-panel={v.id} style={idx === 0 ? '' : 'display: none;'}>
+          {v.items.length > 0 ? (
+            <div class="grid-3">
+              {v.items.map((brand, bIdx) => (
+                <BrandCard brand={brand} index={bIdx} />
+              ))}
+            </div>
+          ) : (
+            <BrandEmptyState context={`机场排行榜 · ${v.label}`} />
+          )}
+        </div>
+      ))}
+
+      <div style="margin-top: 40px;" class="card-light">
+        <h2 style="margin: 0 0 12px; font-size: 1.25rem; font-weight: 800;">排行榜编辑评估准则</h2>
+        <div class="grid-3" style="margin-top: 14px;">
+          <div class="card-editorial">
+            <span class="tag tag-mono" style="width: fit-content; margin-bottom: 8px;">CRITERIA 01</span>
+            <h3 style="margin: 0 0 6px; font-size: 1.02rem;">资料可核验性</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--ink-muted);">
+              优先核验套餐价格、计费周期、支持协议与订阅格式，所有字段均记录来源与核验日期。
+            </p>
+          </div>
+          <div class="card-editorial">
+            <span class="tag tag-mono" style="width: fit-content; margin-bottom: 8px;">CRITERIA 02</span>
+            <h3 style="margin: 0 0 6px; font-size: 1.02rem;">场景匹配而非单一分数</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--ink-muted);">
+              月付试错、年付常驻、中转稳定与直连预算各有边界，按维度拆分比“综合 9.8 分”更有参考价值。
+            </p>
+          </div>
+          <div class="card-editorial">
+            <span class="tag tag-mono" style="width: fit-content; margin-bottom: 8px;">CRITERIA 03</span>
+            <h3 style="margin: 0 0 6px; font-size: 1.02rem;">商业展示与性能解耦</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--ink-muted);">
+              明确区分商业展示位顺序与客观技术评估，绝不以付费推广位伪装成晚高峰测速第一名。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.rank-tab'));
+      const panels = Array.from(document.querySelectorAll('.rank-panel'));
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-rank-tab');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.className = active ? 'btn btn-dark rank-tab' : 'btn btn-outline-dark rank-tab';
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panels.forEach((p) => {
+            p.style.display = p.getAttribute('data-rank-panel') === target ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

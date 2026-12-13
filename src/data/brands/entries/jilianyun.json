@@ -1,0 +1,83 @@
+{
+  "name": "极连云",
+  "slug": "jilianyun",
+  "summary": "本期综合推荐位列第 2：唯一同时覆盖月付（100G–1T）、限时年付（¥96/年·每月60G）与不限时流量包（¥399/600G 用完为止）的全计费周期选手，灵活度在六家中最突出。",
+  "registerUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "promoCode": "JLY888",
+  "featuredPlanNote": "首推：限时年付套餐 ¥96/年（每月 60G，打折前）",
+  "rankingReason": "在六家品牌中计费形态最完整，既有限时年付 ¥96/年（每月 60G）作为主力首推，又有 ¥399/600G 不限时流量包满足备用与出差党，月付档位覆盖 100G 到 1T，综合排第 2。",
+  "reviewSlug": "jilianyun-review",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "price": "¥18 / 月（打折前）",
+      "traffic": "100G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "进阶套餐",
+      "price": "¥32 / 月（打折前）",
+      "traffic": "200G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "旗舰套餐",
+      "price": "¥60 / 月（打折前）",
+      "traffic": "500G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "尊享套餐",
+      "price": "¥122 / 月（打折前）",
+      "traffic": "1T",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "限时年付套餐",
+      "price": "¥96 / 年（打折前）",
+      "traffic": "60G / 月",
+      "billingCycle": "yearly",
+      "trafficCycle": "每月重置",
+      "featured": true,
+      "notes": "首推套餐，年付单价低且每月 60G 足够常规轻度使用"
+    },
+    {
+      "name": "不限时套餐",
+      "price": "¥399 / 不限时（打折前）",
+      "traffic": "600G",
+      "billingCycle": "one-time",
+      "trafficCycle": "用完为止",
+      "notes": "适合做第二备用线路或跨月波动较大的用户"
+    }
+  ],
+  "lineTypes": [],
+  "protocols": [],
+  "clients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash", "sing-box"],
+  "ipTypes": [],
+  "highlights": [
+    "首推限时年付套餐：打折前 ¥96/年，每月 60G",
+    "六家中唯一提供不限时流量包（¥399/600G 用完为止）",
+    "月付旗舰 500G 仅 ¥60、尊享 1T 仅 ¥122（打折前），大流量单价优势明显"
+  ],
+  "bestFor": ["需要年付高性价比套餐的用户", "需要不限时流量包做主力备用线的用户", "500G-1T 中重度月流量用户"],
+  "pros": [
+    "月付、年付、一次性不限时三种计费模式齐全，几乎覆盖所有消费习惯",
+    "500G（¥60）与 1T（¥122）两档大流量月付单价在六家中极具竞争力",
+    "结算可使用优惠码 JLY888"
+  ],
+  "cons": [
+    "基础月付 ¥18 为 100G，相比光年梯同价位 120G 略少 20G",
+    "不限时套餐单次投入 ¥399 偏高，建议先月付体验确认网络契合度再入手"
+  ],
+  "dataSource": "项目提供品牌资料与套餐报价（打折前价格）",
+  "verificationStatus": "部分核验",
+  "lastVerifiedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "recommended": true,
+  "ctaEnabled": true,
+  "displayOrder": 2
+}

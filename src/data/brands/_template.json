@@ -1,0 +1,55 @@
+{
+  "name": "示例品牌名称（复制后修改并移入 entries/ 目录）",
+  "slug": "example-brand-slug",
+  "summary": "用1至2句客观文字概括该品牌的定位、主要线路形态与套餐结构，不夸大、不虚构性能。",
+  "officialUrl": "https://example.com/",
+  "registerUrl": "https://example.com/register?code=ORIGINAL_UNMODIFIED",
+  "plans": [
+    {
+      "name": "基础月付套餐",
+      "price": "¥19.9 / 月",
+      "traffic": "100 GB",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置",
+      "notes": "具体设备数与倍率以官网实时说明为准"
+    },
+    {
+      "name": "年度套餐",
+      "price": "¥199 / 年",
+      "traffic": "150 GB / 月",
+      "billingCycle": "yearly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "一次性流量包",
+      "price": "¥59 / 不限时",
+      "traffic": "200 GB",
+      "billingCycle": "one-time",
+      "trafficCycle": "用完为止"
+    }
+  ],
+  "lineTypes": ["中转", "BGP"],
+  "protocols": ["SS", "Trojan", "VLESS"],
+  "clients": ["Clash Verge", "Shadowrocket", "v2rayNG", "Stash", "sing-box"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "highlights": [
+    "支持月付起步，降低初次试用成本",
+    "提供主流 Clash 与通用订阅格式"
+  ],
+  "bestFor": ["日常资料查阅与跨区办公", "多设备同时使用用户"],
+  "pros": [
+    "套餐结构清晰，月付/年付/一次性可选"
+  ],
+  "cons": [
+    "高峰期实际表现受本地运营商链路影响，建议先短周期验证"
+  ],
+  "dataSource": "品牌官方公开套餐页及项目提供资料",
+  "verificationStatus": "待核验",
+  "lastVerifiedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "recommended": true,
+  "ctaEnabled": true,
+  "editorialReview": [
+    "在这里补充该品牌的独立观察说明、线路结构核验记录与客户端适配建议。"
+  ]
+}

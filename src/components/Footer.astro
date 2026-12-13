@@ -1,0 +1,68 @@
+---
+import {
+  FOOTER_CORE_LINKS,
+  FOOTER_KNOWLEDGE_LINKS,
+  FOOTER_LEGAL_LINKS,
+} from '@data/navigation';
+import { SITE } from '@data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="/" class="brand-mark" style="margin-bottom: 14px;">
+          <img src="/favicon.svg" alt={`${SITE.brandName}标识`} class="brand-logo-icon" width="34" height="34" />
+          <span class="brand-text">
+            <span class="brand-name">{SITE.brandName}</span>
+            <span class="brand-domain">{SITE.domain}</span>
+          </span>
+        </a>
+        <p style="margin: 0 0 12px; font-size: 0.94rem; color: var(--accent-sakura); font-weight: 600;">
+          {SITE.slogan}
+        </p>
+        <p style="margin: 0 0 14px; font-size: 0.86rem; color: var(--ink-on-dark-muted); max-width: 390px; line-height: 1.7;">
+          机场观察是一个以观察与研究视角记录机场品牌资料、套餐结构、线路技术、代理协议及全平台客户端使用方法的中文专题博客。
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a href="/rss.xml" class="tag tag-mono">RSS 订阅</a>
+          <a href="/search/" class="tag tag-mono">全站检索</a>
+          <a href="/changelog/" class="tag tag-pink">资料更新记录</a>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">核心导航</h2>
+        <ul class="footer-links">
+          {FOOTER_CORE_LINKS.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">知识与服务</h2>
+        <ul class="footer-links">
+          {FOOTER_KNOWLEDGE_LINKS.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        © 2026 {SITE.brandName}（{SITE.domain}）· 最近全站更新：{SITE.lastUpdated}
+      </div>
+      <nav class="footer-legal-links" aria-label="页脚声明导航">
+        {FOOTER_LEGAL_LINKS.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</footer>

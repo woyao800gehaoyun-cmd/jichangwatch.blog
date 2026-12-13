@@ -1,0 +1,101 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import BrandEmptyState from '@components/BrandEmptyState.astro';
+import { getAllBrands } from '@data/brands';
+import { BILLING_CYCLE_LABEL, BILLING_CYCLE_ORDER } from '@data/brands/schema';
+import { buildBreadcrumbLd } from '@utils/seo';
+
+const brands = getAllBrands();
+const flattenedPlans = brands
+  .flatMap((brand) =>
+    brand.plans.map((plan) => ({
+      brandName: brand.name,
+      brandSlug: brand.slug,
+      lastVerifiedAt: brand.lastVerifiedAt,
+      ...plan,
+    }))
+  )
+  .sort(
+    (a, b) =>
+      (BILLING_CYCLE_ORDER[a.billingCycle] ?? 99) -
+      (BILLING_CYCLE_ORDER[b.billingCycle] ?? 99)
+  );
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌观察', href: '/brands/' },
+  { name: '套餐价格观察', href: '/plans/' },
+];
+---
+
+<BaseLayout
+  title="机场套餐价格观察（月付/年付/一次性）｜机场观察"
+  description="统一从机场品牌数据库读取套餐价格与流量周期，按月付、年付、一次性顺序整理，帮助用户读懂机场计费模型与流量重置规则。"
+  canonicalPath="/plans/"
+  jsonLd={[buildBreadcrumbLd(breadcrumbs)]}
+>
+  <section class="section section-dark" style="padding-block: 44px 48px;">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="section-kicker"><span class="idx">PLAN-OBS</span> 套餐价格观察</div>
+      <h1 class="section-title" style="font-size: clamp(1.9rem, 3.6vw, 2.7rem);">
+        机场套餐价格观察
+      </h1>
+      <p class="section-desc" style="max-width: 720px;">
+        所有价格与流量数据均统一读取品牌数据库，严格遵循 <strong>月付 → 年付 → 一次性</strong> 的展示顺序，并标注最近核验日期，避免过期截图误导判断。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      {flattenedPlans.length > 0 ? (
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>计费周期</th>
+                <th>套餐名称</th>
+                <th>参考价格</th>
+                <th>流量额度</th>
+                <th>流量周期</th>
+                <th>最近核验</th>
+              </tr>
+            </thead>
+            <tbody>
+              {flattenedPlans.map((p) => (
+                <tr>
+                  <td>
+                    <a href={`/brands/${p.brandSlug}/`} style="font-weight: 700; color: var(--accent-pink-strong); text-decoration: underline;">
+                      {p.brandName}
+                    </a>
+                  </td>
+                  <td><span class="tag tag-pink">{BILLING_CYCLE_LABEL[p.billingCycle]}</span></td>
+                  <td>{p.name}</td>
+                  <td><strong>{p.price}</strong></td>
+                  <td>{p.traffic}</td>
+                  <td>{p.trafficCycle}</td>
+                  <td style="font-family: var(--font-mono);">{p.lastVerifiedAt || '待核验'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <BrandEmptyState context="套餐价格观察" />
+      )}
+
+      <div style="margin-top: 34px;" class="card-light">
+        <h2 style="margin: 0 0 10px; font-size: 1.2rem; font-weight: 800;">套餐计费避坑必读</h2>
+        <p style="margin: 0 0 14px; color: var(--ink-muted); font-size: 0.94rem;">
+          在对比套餐价格时，除了单价，还应同时核对节点倍率（0.5x / 1x / 2x）、流量重置日计算方式、在线设备数限制与是否支持月付试错。
+        </p>
+        <a href="/articles/jichang-pricing-and-billing-guide/" class="btn btn-dark" style="padding: 9px 16px; font-size: 0.88rem;">
+          阅读《机场套餐价格与流量计费指南》→
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

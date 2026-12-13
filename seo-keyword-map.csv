@@ -1,0 +1,50 @@
+关键词,主关键词,辅助关键词,搜索意图,页面URL,页面类型,内容集群,内链目标,优化状态
+2026机场推荐,2026机场推荐,"机场推荐;机场推荐2026;稳定机场推荐;高速机场推荐;性价比机场推荐",商业调查/导航,https://jichangwatch.blog/,首页,核心推荐,/articles/2026-jichang-tuijian-guide/;/brands/;/ranking/,已上线
+2026机场推荐完整指南,2026机场推荐,"机场购买指南;机场选择指南;机场品牌推荐",商业调查/信息,https://jichangwatch.blog/articles/2026-jichang-tuijian-guide/,支柱文章,核心推荐,/articles/2026-tizi-tuijian-guide/;/compare/;/lines/,已上线
+2026梯子推荐,2026梯子推荐,"梯子推荐;梯子哪个好;稳定梯子推荐",商业调查/信息,https://jichangwatch.blog/articles/2026-tizi-tuijian-guide/,支柱文章,核心推荐,/articles/2026-jichang-tuijian-guide/;/articles/how-to-choose-jichang/,已上线
+机场排行榜,机场排行榜,"机场排名;机场推荐排行;月付机场;年付机场",商业调查/工具,https://jichangwatch.blog/ranking/,排行榜页,核心推荐,/articles/jichang-ranking-and-selection-guide/;/brands/;/compare/,已上线
+机场排行榜与品牌选择指南,机场排行榜,"机场排名;机场评测;机场选择指南",信息/商业调查,https://jichangwatch.blog/articles/jichang-ranking-and-selection-guide/,支柱文章,核心推荐,/ranking/;/compare/;/articles/how-to-choose-jichang/,已上线
+机场品牌大全,机场品牌大全,"机场品牌库;机场评测;机场品牌推荐",信息/导航,https://jichangwatch.blog/articles/jichang-brand-directory/,专题文章,品牌观察,/brands/;/plans/;/compare/,已上线
+机场哪个好,机场哪个好,"如何判断机场是否值得选择;机场选购指南;机场退款",商业调查,https://jichangwatch.blog/articles/how-to-choose-jichang/,专题文章,核心推荐,/articles/jichang-pricing-and-billing-guide/;/lines/,已上线
+机场套餐,机场套餐,"机场月付;机场年付;机场流量;机场套餐价格",商业调查/信息,https://jichangwatch.blog/articles/jichang-pricing-and-billing-guide/,专题文章,品牌观察,/plans/;/compare/;/articles/how-to-choose-jichang/,已上线
+机场对比,机场对比,"机场品牌对比;机场横向对比",商业调查/工具,https://jichangwatch.blog/compare/,对比工具页,品牌观察,/articles/jichang-brand-comparison-guide/;/brands/;/plans/,已上线
+机场品牌对比指南,机场对比,"机场评测;机场品牌推荐;机场线路选择",商业调查,https://jichangwatch.blog/articles/jichang-brand-comparison-guide/,专题文章,品牌观察,/compare/;/articles/transit-vs-direct-jichang/,已上线
+中转机场,中转机场,"中转线路;机场中转;稳定机场推荐",信息/技术,https://jichangwatch.blog/articles/transit-jichang-guide/,支柱文章,线路图鉴,/articles/bgp-jichang-guide/;/articles/transit-vs-direct-jichang/;/lines/,已上线
+BGP机场,BGP机场,"BGP线路;BGP和普通线路区别;机场线路区别",信息/技术,https://jichangwatch.blog/articles/bgp-jichang-guide/,专题文章,线路图鉴,/articles/transit-jichang-guide/;/articles/iplc-vs-iepl-guide/,已上线
+直连机场,直连机场,"直连线路;性价比机场推荐;机场线路选择",信息/技术,https://jichangwatch.blog/articles/direct-jichang-guide/,专题文章,线路图鉴,/articles/transit-vs-direct-jichang/;/articles/transit-jichang-guide/,已上线
+IPLC机场,IPLC机场,"IEPL机场;专线机场;IPLC与IEPL线路区别",信息/技术,https://jichangwatch.blog/articles/iplc-vs-iepl-guide/,支柱文章,线路图鉴,/articles/transit-jichang-guide/;/articles/bgp-jichang-guide/,已上线
+中转和直连哪个好,中转和直连哪个好,"机场线路区别;机场线路选择",商业调查/对比,https://jichangwatch.blog/articles/transit-vs-direct-jichang/,专题文章,线路图鉴,/articles/transit-jichang-guide/;/articles/direct-jichang-guide/,已上线
+原生IP机场,原生IP机场,"机场IP类型;原生IP和住宅IP区别",信息/技术,https://jichangwatch.blog/articles/native-ip-jichang-guide/,专题文章,IP类型,/articles/native-ip-vs-residential-ip/;/ip-types/,已上线
+家宽IP机场,家宽IP机场,"家庭宽带IP;住宅IP机场",信息/技术,https://jichangwatch.blog/articles/home-broadband-ip-jichang-guide/,专题文章,IP类型,/articles/residential-ip-jichang-guide/;/articles/native-ip-vs-residential-ip/,已上线
+住宅IP机场,住宅IP机场,"住宅IP和机房IP区别;机场IP类型",信息/技术,https://jichangwatch.blog/articles/residential-ip-jichang-guide/,专题文章,IP类型,/articles/home-broadband-ip-jichang-guide/;/articles/native-ip-vs-residential-ip/,已上线
+原生IP和住宅IP区别,原生IP和住宅IP区别,"住宅IP和机房IP区别;机房IP机场;数据中心IP",信息/对比,https://jichangwatch.blog/articles/native-ip-vs-residential-ip/,专题文章,IP类型,/articles/native-ip-jichang-guide/;/articles/residential-ip-jichang-guide/,已上线
+SS机场,SS机场,"Shadowsocks机场;SS协议;SS和V2Ray哪个好",信息/技术,https://jichangwatch.blog/articles/shadowsocks-protocol-guide/,支柱文章,协议百科,/articles/v2ray-protocol-guide/;/articles/trojan-protocol-guide/;/protocols/,已上线
+SSR机场,SSR机场,"ShadowsocksR机场;SSR协议",信息/历史,https://jichangwatch.blog/articles/ssr-protocol-guide/,专题文章,协议百科,/articles/shadowsocks-protocol-guide/;/articles/vless-protocol-guide/,已上线
+V2Ray机场,V2Ray机场,"VMess机场;V2Ray订阅;SS和V2Ray哪个好",信息/技术,https://jichangwatch.blog/articles/v2ray-protocol-guide/,支柱文章,协议百科,/articles/vless-protocol-guide/;/articles/trojan-protocol-guide/,已上线
+Trojan机场,Trojan机场,"Trojan和V2Ray区别;Trojan协议",信息/技术,https://jichangwatch.blog/articles/trojan-protocol-guide/,专题文章,协议百科,/articles/v2ray-protocol-guide/;/articles/vless-protocol-guide/,已上线
+VLESS机场,VLESS机场,"VLESS协议;机场协议区别",信息/技术,https://jichangwatch.blog/articles/vless-protocol-guide/,专题文章,协议百科,/articles/v2ray-protocol-guide/;/articles/sing-box-protocol-guide/,已上线
+sing-box机场,sing-box机场,"sing-box使用指南;机场协议区别;机场兼容性",信息/技术,https://jichangwatch.blog/articles/sing-box-protocol-guide/,支柱文章,协议百科,/articles/sing-box-client-tutorial/;/articles/linux-jichang-clients/,已上线
+Clash机场,Clash机场,"Clash订阅;Clash Meta机场;代理客户端",信息/教程,https://jichangwatch.blog/articles/clash-jichang-guide/,专题文章,客户端中心,/articles/clash-verge-tutorial/;/articles/clash-meta-tutorial/,已上线
+Windows机场客户端,Windows机场客户端,"Windows机场;机场Windows客户端;Windows代理客户端;Windows机场推荐",信息/导航,https://jichangwatch.blog/articles/windows-jichang-clients/,支柱文章,客户端中心,/articles/clash-verge-tutorial/;/articles/v2rayn-tutorial/;/clients/,已上线
+Clash Verge教程,Clash Verge教程,"Clash Verge机场;Clash订阅",实操教程,https://jichangwatch.blog/articles/clash-verge-tutorial/,教程文章,使用教程,/articles/windows-jichang-clients/;/articles/subscription-import-tutorial/,已上线
+Clash Meta教程,Clash Meta教程,"Clash Meta机场;机场配置",实操教程,https://jichangwatch.blog/articles/clash-meta-tutorial/,教程文章,使用教程,/articles/clash-verge-tutorial/;/articles/clash-jichang-guide/,已上线
+Clash for Windows机场,Clash for Windows机场,"Clash for Windows历史版本;机场兼容性",信息/历史,https://jichangwatch.blog/articles/clash-for-windows-legacy-guide/,专题文章,客户端中心,/articles/clash-verge-tutorial/;/articles/windows-jichang-clients/,已上线
+V2RayN教程,V2RayN教程,"V2RayN机场;v2rayN订阅;V2Ray订阅",实操教程,https://jichangwatch.blog/articles/v2rayn-tutorial/,教程文章,使用教程,/articles/windows-jichang-clients/;/articles/v2ray-protocol-guide/,已上线
+Mac机场客户端,Mac机场客户端,"Mac机场;机场Mac客户端;macOS机场;Mac代理客户端;Mac机场订阅;Mac Clash客户端;Mac V2Ray客户端",信息/导航,https://jichangwatch.blog/articles/mac-jichang-clients/,专题文章,客户端中心,/articles/clash-verge-tutorial/;/articles/stash-tutorial/,已上线
+Android机场客户端,Android机场客户端,"Android机场;安卓机场;机场安卓客户端;安卓梯子推荐;Android代理客户端;安卓Clash机场",信息/导航,https://jichangwatch.blog/articles/android-jichang-clients/,专题文章,客户端中心,/articles/v2rayng-tutorial/;/articles/clash-meta-tutorial/,已上线
+v2rayNG教程,v2rayNG教程,"v2rayNG机场;v2rayNG订阅",实操教程,https://jichangwatch.blog/articles/v2rayng-tutorial/,教程文章,使用教程,/articles/android-jichang-clients/;/articles/subscription-import-tutorial/,已上线
+iOS机场客户端,iOS机场客户端,"iOS机场;iPhone机场;机场iPhone客户端;小火箭机场;iOS代理客户端;苹果机场客户端",信息/导航,https://jichangwatch.blog/articles/ios-jichang-clients/,支柱文章,客户端中心,/articles/shadowrocket-tutorial/;/articles/quantumult-x-tutorial/;/articles/stash-tutorial/,已上线
+Shadowrocket教程,Shadowrocket教程,"Shadowrocket机场;Shadowrocket订阅;小火箭订阅",实操教程,https://jichangwatch.blog/articles/shadowrocket-tutorial/,教程文章,使用教程,/articles/ios-jichang-clients/;/articles/subscription-import-tutorial/,已上线
+Quantumult X教程,Quantumult X教程,"Quantumult X机场;节点配置",实操教程,https://jichangwatch.blog/articles/quantumult-x-tutorial/,教程文章,使用教程,/articles/ios-jichang-clients/;/articles/stash-tutorial/,已上线
+Stash教程,Stash教程,"Stash机场;Clash订阅",实操教程,https://jichangwatch.blog/articles/stash-tutorial/,教程文章,使用教程,/articles/ios-jichang-clients/;/articles/clash-jichang-guide/,已上线
+Linux机场客户端,Linux机场客户端,"Linux机场;Linux代理客户端;Linux机场订阅;Linux代理配置;Linux客户端教程",信息/导航,https://jichangwatch.blog/articles/linux-jichang-clients/,专题文章,客户端中心,/articles/sing-box-client-tutorial/;/articles/sing-box-protocol-guide/,已上线
+sing-box客户端教程,sing-box客户端教程,"sing-box机场;Linux客户端教程;机场配置",实操教程,https://jichangwatch.blog/articles/sing-box-client-tutorial/,教程文章,使用教程,/articles/sing-box-protocol-guide/;/articles/linux-jichang-clients/,已上线
+机场订阅导入教程,机场订阅导入教程,"机场订阅;订阅转换;节点配置;机场客户端",实操教程,https://jichangwatch.blog/articles/subscription-import-tutorial/,教程文章,使用教程,/articles/subscription-failure-troubleshooting/;/tutorials/,已上线
+机场节点连接失败排查,机场节点连接失败排查,"连接失败;机场连接;机场延迟;节点异常;客户端无法启动",排障/信息,https://jichangwatch.blog/articles/node-connection-failure-troubleshooting/,支柱文章,故障排查,/articles/subscription-failure-troubleshooting/;/troubleshooting/,已上线
+机场订阅失效排查,机场订阅失效排查,"订阅失效;机场故障排查;订阅转换",排障/信息,https://jichangwatch.blog/articles/subscription-failure-troubleshooting/,专题文章,故障排查,/articles/subscription-import-tutorial/;/articles/node-connection-failure-troubleshooting/,已上线
+光年梯评测,光年梯评测,"光年梯;光年梯优惠码;GNT80;光年梯年付小包",商业调查/评测,https://jichangwatch.blog/articles/guangnianti-review/,品牌测评,品牌观察,/brands/guangnianti/;/compare/;/ranking/,已上线
+极连云评测,极连云评测,"极连云;极连云优惠码;JLY888;极连云不限时套餐",商业调查/评测,https://jichangwatch.blog/articles/jilianyun-review/,品牌测评,品牌观察,/brands/jilianyun/;/compare/;/ranking/,已上线
+快狸评测,快狸评测,"快狸;快狸优惠码;kl888;快狸灵狸套餐",商业调查/评测,https://jichangwatch.blog/articles/kuaili-review/,品牌测评,品牌观察,/brands/kuaili/;/compare/;/ranking/,已上线
+速界评测,速界评测,"速界;速界优惠码;sujie888;速界极速版",商业调查/评测,https://jichangwatch.blog/articles/sujie-review/,品牌测评,品牌观察,/brands/sujie/;/compare/;/ranking/,已上线
+边缘节点评测,边缘节点评测,"边缘节点;边缘节点优惠码;xk808",商业调查/评测,https://jichangwatch.blog/articles/bianyuanjiedian-review/,品牌测评,品牌观察,/brands/bianyuanjiedian/;/compare/;/ranking/,已上线
+可信云评测,可信云评测,"可信云;可信云优惠码;kxy80;可信云旗舰版",商业调查/评测,https://jichangwatch.blog/articles/kexinyun-review/,品牌测评,品牌观察,/brands/kexinyun/;/compare/;/ranking/,已上线

@@ -1,0 +1,46 @@
+---
+interface Props {
+  dark?: boolean;
+  context?: string;
+}
+
+const {
+  dark = false,
+  context = '品牌档案库',
+} = Astro.props;
+---
+
+<div
+  style={`border-radius: 16px; padding: clamp(22px, 3vw, 34px); border: 1px dashed ${
+    dark ? 'rgba(255, 117, 183, 0.42)' : 'rgba(255, 117, 183, 0.55)'
+  }; background: ${
+    dark ? 'rgba(255, 255, 255, 0.035)' : 'var(--bg-surface)'
+  };`}
+>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px;">
+    <span class="tag tag-pink">资料核验机制</span>
+    <span class="tag tag-mono">SCHEMA READY · DYNAMIC DB</span>
+  </div>
+  <h3 style={`margin: 0 0 10px; font-size: 1.24rem; font-weight: 800; color: ${dark ? '#ffffff' : 'var(--ink-dark)'};`}>
+    {context}：待录入已授权的机场品牌核验资料
+  </h3>
+  <p style={`margin: 0 0 16px; font-size: 0.94rem; line-height: 1.75; color: ${dark ? 'var(--ink-on-dark-muted)' : 'var(--ink-muted)'}; max-width: 760px;`}>
+    机场观察坚持<strong>不编造品牌、不虚构套餐价格、不挪用其他项目名单</strong>的编辑原则。当前可扩展品牌数据库（<code>src/data/brands/entries/</code>）与动态路由、排行榜、对比工具及套餐观察模块均已就绪；一旦放入真实核验的品牌档案 JSON，本模块将自动按标准字段与核验日期实时呈现（不设数量上限）。
+  </p>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+    <span class="tag tag-mono">支持字段：24 项标准观测指标</span>
+    <span class="tag tag-mono">套餐排序：月付 → 年付 → 一次性</span>
+    <span class="tag tag-mono">缺失字段自动标注：待核验</span>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+    <a href="/articles/2026-jichang-tuijian-guide/" class="btn btn-pink" style="padding: 10px 18px; font-size: 0.88rem;">
+      阅读 2026 机场选购完整指南
+    </a>
+    <a href="/articles/how-to-choose-jichang/" class={dark ? 'btn btn-outline-light' : 'btn btn-outline-dark'} style="padding: 10px 18px; font-size: 0.88rem;">
+      查看机场评估标准
+    </a>
+    <a href="/articles/jichang-brand-comparison-guide/" class={dark ? 'btn btn-outline-light' : 'btn btn-outline-dark'} style="padding: 10px 18px; font-size: 0.88rem;">
+      了解品牌对比维度
+    </a>
+  </div>
+</div>

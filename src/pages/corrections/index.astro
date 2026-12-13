@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { buildBreadcrumbLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '内容纠错', href: '/corrections/' },
+];
+---
+
+<BaseLayout
+  title="内容纠错与资料核验反馈｜机场观察"
+  description="发现机场观察页面中的套餐价格过时、协议描述偏差或客户端维护状态变动时，可按本页指引提交核验纠错。"
+  canonicalPath="/corrections/"
+  jsonLd={[buildBreadcrumbLd(breadcrumbs)]}
+>
+  <section class="section section-dark" style="padding-block: 42px 46px;">
+    <div class="container" style="max-width: 860px;">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="section-kicker"><span class="idx">QA</span> CONTENT CORRECTIONS</div>
+      <h1 class="section-title">内容纠错与资料更新反馈</h1>
+      <p class="section-desc">帮助我们保持技术文档、客户端状态与品牌档案的长期准确。</p>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container" style="max-width: 860px;">
+      <div class="article-card prose">
+        <h2>哪些情况欢迎反馈纠错？</h2>
+        <ul>
+          <li>某款开源代理客户端（如 Clash Verge Rev、v2rayNG、sing-box）出现重大版本变化、停止维护或配置字段变更。</li>
+          <li>已入库机场品牌的套餐价格、流量额度、支持协议或订阅格式发生调整，需要更新核验日期。</li>
+          <li>技术术语、协议原理或故障排查步骤存在表述歧义或可进一步补充的边界条件。</li>
+          <li>页面存在失效内链、排版错位或移动端显示异常。</li>
+        </ul>
+        <h2>建议提供的核验信息</h2>
+        <ol>
+          <li>需要纠错的页面完整 URL（例如 <code>https://jichangwatch.blog/articles/.../</code>）。</li>
+          <li>具体需要修正的段落、字段或参数说明。</li>
+          <li>可核验的参考来源（如官方 Release 说明、协议规范文档或实时套餐页面说明）。</li>
+        </ol>
+        <p>
+          所有经核实采纳的修订都会同步记录在 <a href="/changelog/">更新记录</a> 页面，并更新对应文章或品牌档案的 <code>updatedAt</code> 日期。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

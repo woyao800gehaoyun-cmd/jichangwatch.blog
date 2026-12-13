@@ -1,0 +1,75 @@
+{
+  "name": "快狸",
+  "slug": "kuaili",
+  "summary": "本期综合推荐位列第 3：以 ¥15/月（50G）低门槛起步，5 档月付阶梯从 50G 一路覆盖到 1T，尤其 250G 灵狸档（¥35/月）在中度流量段很有竞争力。",
+  "registerUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "promoCode": "kl888",
+  "featuredPlanNote": "低门槛月付 ¥15/月起步，250G 灵狸档 ¥35/月性价比突出（打折前）",
+  "rankingReason": "起步月付低至 ¥15（50G），适合先小额试水；中度档位灵狸 ¥35 给到 250G 流量非常实用，5 个档位层次分明，综合排第 3。",
+  "reviewSlug": "kuaili-review",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "price": "¥15 / 月（打折前）",
+      "traffic": "50G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "小狸",
+      "price": "¥22 / 月（打折前）",
+      "traffic": "100G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "灵狸",
+      "price": "¥35 / 月（打折前）",
+      "traffic": "250G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置",
+      "featured": true,
+      "notes": "中度用户甜点档，单位流量成本低于入门两档"
+    },
+    {
+      "name": "夜狸",
+      "price": "¥95 / 月（打折前）",
+      "traffic": "500G",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    },
+    {
+      "name": "天狸",
+      "price": "¥180 / 月（打折前）",
+      "traffic": "1T",
+      "billingCycle": "monthly",
+      "trafficCycle": "每月重置"
+    }
+  ],
+  "lineTypes": [],
+  "protocols": [],
+  "clients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash", "sing-box"],
+  "ipTypes": [],
+  "highlights": [
+    "¥15/月基础档即可低成本体验",
+    "灵狸档 ¥35/月给到 250G，是中度视频与开发者的甜点区间",
+    "结算可填优惠码 kl888"
+  ],
+  "bestFor": ["预算敏感的新手月付试错", "每月 200G-250G 左右的中度主力用户"],
+  "pros": [
+    "¥15 起步门槛低，不用一次性花大钱就能验证本地运营商兼容性",
+    "灵狸 ¥35/250G 折合每 100G 仅约 ¥14（打折前），中档性价比很高",
+    "套餐命名清晰，50G/100G/250G/500G/1T 覆盖主流月度用量"
+  ],
+  "cons": [
+    "暂无类似光年梯/极连云的百元内限时年付小包",
+    "500G（¥95）与 1T（¥180）高档单价相对极连云略高"
+  ],
+  "dataSource": "项目提供品牌资料与套餐报价（打折前价格）",
+  "verificationStatus": "部分核验",
+  "lastVerifiedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "recommended": true,
+  "ctaEnabled": true,
+  "displayOrder": 3
+}

@@ -1,0 +1,114 @@
+---
+import { BILLING_CYCLE_LABEL, type BrandRecord } from '@data/brands/schema';
+import { formatFieldOrPending } from '@data/brands';
+
+interface Props {
+  brand: BrandRecord;
+  dark?: boolean;
+  index?: number;
+}
+
+const { brand, dark = false, index } = Astro.props;
+const featuredPlan = brand.plans.find((p) => p.featured) ?? brand.plans[0];
+const rankNum = typeof brand.displayOrder === 'number' ? brand.displayOrder : (typeof index === 'number' ? index + 1 : undefined);
+---
+
+<article class={`${dark ? 'card-dark' : 'card-light'} tilt-card`} data-brand-slug={brand.slug}>
+  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px;">
+    <div>
+      {typeof rankNum === 'number' && (
+        <span class="tag tag-pink" style="margin-bottom: 8px; font-family: var(--font-mono);">
+          NO.{String(rankNum).padStart(2, '0')} 推荐
+        </span>
+      )}
+      <h3 style={`margin: 4px 0 0; font-size: 1.25rem; font-weight: 900; color: ${dark ? '#ffffff' : 'var(--ink-dark)'};`}>
+        <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+      </h3>
+    </div>
+    {brand.promoCode ? (
+      <button
+        type="button"
+        class="promo-copy-btn"
+        data-copy-promo={brand.promoCode}
+        data-brand-name={brand.name}
+        title="点击一键复制专属优惠码"
+      >
+        <span>优惠码：{brand.promoCode}</span>
+        <span aria-hidden="true">📋</span>
+      </button>
+    ) : (
+      <span class="tag tag-status-pending">{brand.verificationStatus}</span>
+    )}
+  </div>
+
+  {brand.featuredPlanNote && (
+    <div
+      style={`margin-bottom: 12px; padding: 8px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; background: ${
+        dark ? 'rgba(255, 117, 183, 0.14)' : 'rgba(255, 213, 231, 0.45)'
+      }; color: ${dark ? 'var(--accent-sakura)' : 'var(--accent-pink-strong)'}; border: 1px solid rgba(255, 117, 183, 0.35);`}
+    >
+      {brand.featuredPlanNote}
+    </div>
+  )}
+
+  <p style={`margin: 0 0 14px; font-size: 0.89rem; line-height: 1.65; color: ${dark ? 'var(--ink-on-dark-muted)' : 'var(--ink-muted)'};`}>
+    {brand.summary}
+  </p>
+
+  <dl
+    style={`margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; display: grid; gap: 8px; font-size: 0.83rem; background: ${
+      dark ? 'rgba(255,255,255,0.03)' : 'var(--bg-cream)'
+    }; border: 1px solid ${dark ? 'var(--border-dark)' : 'var(--border-light)'};`}
+  >
+    <div style="display: flex; justify-content: space-between; gap: 10px;">
+      <dt style={`color: ${dark ? 'var(--accent-lavender)' : 'var(--ink-muted)'};`}>核心套餐</dt>
+      <dd style={`margin: 0; font-weight: 700; text-align: right; color: ${dark ? 'var(--accent-sakura)' : 'var(--ink-dark)'};`}>
+        {featuredPlan
+          ? `${BILLING_CYCLE_LABEL[featuredPlan.billingCycle]} · ${featuredPlan.price}（${featuredPlan.traffic}）`
+          : '待核验'}
+      </dd>
+    </div>
+    <div style="display: flex; justify-content: space-between; gap: 10px;">
+      <dt style={`color: ${dark ? 'var(--accent-lavender)' : 'var(--ink-muted)'};`}>套餐档位</dt>
+      <dd style="margin: 0; text-align: right;">{brand.plans.length} 档可选</dd>
+    </div>
+    <div style="display: flex; justify-content: space-between; gap: 10px;">
+      <dt style={`color: ${dark ? 'var(--accent-lavender)' : 'var(--ink-muted)'};`}>客户端兼容</dt>
+      <dd style="margin: 0; text-align: right;">
+        {brand.clients.length > 0 ? brand.clients.slice(0, 3).join(' / ') : formatFieldOrPending(brand.clients)}
+      </dd>
+    </div>
+    <div style="display: flex; justify-content: space-between; gap: 10px;">
+      <dt style={`color: ${dark ? 'var(--accent-lavender)' : 'var(--ink-muted)'};`}>最近核验</dt>
+      <dd style="margin: 0; font-family: var(--font-mono); text-align: right;">
+        {brand.lastVerifiedAt || '待核验'}
+      </dd>
+    </div>
+  </dl>
+
+  <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px;">
+    {brand.reviewSlug ? (
+      <a href={`/articles/${brand.reviewSlug}/`} class={dark ? 'btn btn-outline-light' : 'btn btn-dark'} style="flex: 1; padding: 9px 12px; font-size: 0.84rem;">
+        深度测评
+      </a>
+    ) : (
+      <a href={`/brands/${brand.slug}/`} class={dark ? 'btn btn-outline-light' : 'btn btn-dark'} style="flex: 1; padding: 9px 12px; font-size: 0.84rem;">
+        品牌档案
+      </a>
+    )}
+    <a href={`/brands/${brand.slug}/`} class={dark ? 'btn btn-outline-light' : 'btn btn-outline-dark'} style="padding: 9px 12px; font-size: 0.84rem;">
+      套餐详情
+    </a>
+    {brand.ctaEnabled && brand.registerUrl && (
+      <a
+        href={brand.registerUrl}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        class="btn btn-pink"
+        style="flex: 1; padding: 9px 12px; font-size: 0.84rem;"
+      >
+        前往官网
+      </a>
+    )}
+  </div>
+</article>

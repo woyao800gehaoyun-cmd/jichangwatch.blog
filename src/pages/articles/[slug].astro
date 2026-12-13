@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { countChineseChars, estimateReadingMinutes } from '@utils/seo';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('articles');
+  const sorted = [...entries].sort((a, b) => a.data.order - b.data.order);
+  return sorted.map((entry, idx) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      allEntries: sorted,
+      prevEntry: idx > 0 ? sorted[idx - 1] : null,
+      nextEntry: idx < sorted.length - 1 ? sorted[idx + 1] : null,
+    },
+  }));
+}
+
+const { entry, allEntries, prevEntry, nextEntry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const rawBody = entry.body ?? '';
+const charCount = countChineseChars(rawBody);
+const readingMinutes = estimateReadingMinutes(rawBody);
+
+// Resolve related articles by relatedSlugs, falling back to same category
+const explicitRelated = entry.data.relatedSlugs
+  .map((s) => allEntries.find((e) => e.id === s))
+  .filter((e): e is typeof entry => Boolean(e && e.id !== entry.id));
+
+const fallbackRelated = allEntries.filter(
+  (e) =>
+    e.id !== entry.id &&
+    e.data.category === entry.data.category &&
+    !explicitRelated.some((r) => r.id === e.id)
+);
+
+const relatedArticles = [...explicitRelated, ...fallbackRelated]
+  .slice(0, 5)
+  .map((e) => ({
+    slug: e.id,
+    title: e.data.title,
+    category: e.data.category,
+    description: e.data.description,
+  }));
+---
+
+<ArticleLayout
+  slug={entry.id}
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  category={entry.data.category}
+  primaryKeyword={entry.data.primaryKeyword}
+  secondaryKeywords={entry.data.secondaryKeywords}
+  directAnswer={entry.data.directAnswer}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  readingMinutes={readingMinutes}
+  charCount={charCount}
+  headings={headings}
+  faq={entry.data.faq}
+  howToSteps={entry.data.howToSteps}
+  references={entry.data.references}
+  historicalNote={entry.data.historicalNote}
+  relatedArticles={relatedArticles}
+  prevArticle={prevEntry ? { slug: prevEntry.id, title: prevEntry.data.title } : null}
+  nextArticle={nextEntry ? { slug: nextEntry.id, title: nextEntry.data.title } : null}
+>
+  <Content />
+</ArticleLayout>

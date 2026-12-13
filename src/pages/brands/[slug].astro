@@ -1,0 +1,205 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { getAllBrands, formatFieldOrPending } from '@data/brands';
+import { BILLING_CYCLE_LABEL, type BrandRecord } from '@data/brands/schema';
+import { buildArticleLd, buildBreadcrumbLd, buildCanonical } from '@utils/seo';
+
+export function getStaticPaths() {
+  const brands = getAllBrands();
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const pagePath = `/brands/${brand.slug}/`;
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌观察', href: '/brands/' },
+  { name: brand.name, href: pagePath },
+];
+
+const schemas = [
+  buildBreadcrumbLd(breadcrumbs),
+  buildArticleLd({
+    title: `${brand.name}评测与套餐资料观察`,
+    description: brand.summary,
+    url: buildCanonical(pagePath),
+    publishedAt: brand.lastVerifiedAt || brand.updatedAt,
+    updatedAt: brand.updatedAt,
+    section: '机场品牌观察',
+    keywords: [brand.name, `${brand.name}评测`, `${brand.name}套餐`, '机场观察'],
+  }),
+];
+---
+
+<BaseLayout
+  title={`${brand.name}评测与套餐资料观察｜机场观察`}
+  description={`${brand.name}品牌资料观察：整理${brand.name}套餐价格、流量周期、线路类型、代理协议、客户端兼容性、优势与局限性及最近核验记录。`}
+  canonicalPath={pagePath}
+  ogType="article"
+  publishedAt={brand.lastVerifiedAt}
+  updatedAt={brand.updatedAt}
+  jsonLd={schemas}
+>
+  <section class="section section-dark" style="padding-block: 44px 48px;">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;">
+        {typeof brand.displayOrder === 'number' && (
+          <span class="tag tag-pink" style="font-family: var(--font-mono);">NO.{String(brand.displayOrder).padStart(2, '0')} 综合推荐</span>
+        )}
+        {brand.promoCode && (
+          <span class="tag tag-mono">专属优惠码：{brand.promoCode}</span>
+        )}
+        <span class="tag tag-status-pending">核验状态：{brand.verificationStatus}</span>
+        <span class="tag tag-mono">最近核验：{brand.lastVerifiedAt || '待核验'}</span>
+      </div>
+      <h1 class="section-title" style="font-size: clamp(1.9rem, 3.8vw, 2.8rem);">
+        {brand.name}｜品牌资料与套餐观察
+      </h1>
+      <p class="section-desc" style="max-width: 740px;">{brand.summary}</p>
+      {brand.rankingReason && (
+        <div style="margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: rgba(255, 117, 183, 0.12); border: 1px solid rgba(255, 117, 183, 0.35); max-width: 780px; font-size: 0.92rem; color: var(--accent-sakura);">
+          <strong>为什么排在第 {brand.displayOrder} 位：</strong>{brand.rankingReason}
+        </div>
+      )}
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;">
+        {brand.ctaEnabled && brand.registerUrl && (
+          <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-pink">
+            前往 {brand.name} 注册页{brand.promoCode ? `（优惠码 ${brand.promoCode}）` : ''}
+          </a>
+        )}
+        {brand.reviewSlug && (
+          <a href={`/articles/${brand.reviewSlug}/`} class="btn btn-outline-light">
+            阅读 {brand.name} 深度测评文章
+          </a>
+        )}
+        {brand.officialUrl && (
+          <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-outline-light">
+            访问官方地址
+          </a>
+        )}
+        <a href="/compare/" class="btn btn-outline-light">加入品牌横向对比</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container" style="display: grid; gap: 28px;">
+      <!-- Key Specs Table -->
+      <div class="card-light">
+        <h2 style="margin: 0 0 14px; font-size: 1.3rem; font-weight: 800;">核心技术与服务参数</h2>
+        <div class="table-wrap" style="margin-block: 0;">
+          <table>
+            <tbody>
+              <tr>
+                <th style="width: 180px;">线路类型</th>
+                <td>{formatFieldOrPending(brand.lineTypes)}</td>
+              </tr>
+              <tr>
+                <th>支持协议</th>
+                <td>{formatFieldOrPending(brand.protocols)}</td>
+              </tr>
+              <tr>
+                <th>支持客户端</th>
+                <td>{formatFieldOrPending(brand.clients)}</td>
+              </tr>
+              <tr>
+                <th>IP 类型</th>
+                <td>{formatFieldOrPending(brand.ipTypes)}</td>
+              </tr>
+              <tr>
+                <th>适用人群</th>
+                <td>{formatFieldOrPending(brand.bestFor)}</td>
+              </tr>
+              <tr>
+                <th>资料来源</th>
+                <td>{formatFieldOrPending(brand.dataSource)}</td>
+              </tr>
+              <tr>
+                <th>更新时间</th>
+                <td>{brand.updatedAt || '待核验'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Plans -->
+      <div class="card-light">
+        <h2 style="margin: 0 0 10px; font-size: 1.3rem; font-weight: 800;">套餐价格观察（月付 → 年付 → 一次性）</h2>
+        <p style="margin: 0 0 14px; font-size: 0.88rem; color: var(--ink-muted);">
+          以下套餐资料以最近核验日期（{brand.lastVerifiedAt || '待核验'}）为准，实际价格与活动请以官方页面实时说明为准。
+        </p>
+        {brand.plans.length > 0 ? (
+          <div class="table-wrap" style="margin-block: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>计费周期</th>
+                  <th>参考价格</th>
+                  <th>流量额度</th>
+                  <th>流量周期</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.plans.map((plan) => (
+                  <tr>
+                    <td><strong>{plan.name}</strong></td>
+                    <td><span class="tag tag-pink">{BILLING_CYCLE_LABEL[plan.billingCycle]}</span></td>
+                    <td><strong>{plan.price}</strong></td>
+                    <td>{plan.traffic}</td>
+                    <td>{plan.trafficCycle}</td>
+                    <td>{plan.notes || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p style="margin: 0; color: var(--ink-muted);">套餐资料：待核验</p>
+        )}
+      </div>
+
+      <!-- Pros & Cons -->
+      <div class="grid-2">
+        <div class="card-light">
+          <h2 style="margin: 0 0 12px; font-size: 1.2rem; font-weight: 800; color: var(--ink-dark);">观察到的优势</h2>
+          {brand.pros.length > 0 ? (
+            <ul style="margin: 0; padding-left: 1.25em; display: grid; gap: 8px;">
+              {brand.pros.map((item) => <li>{item}</li>)}
+            </ul>
+          ) : (
+            <p style="margin: 0; color: var(--ink-muted);">待核验</p>
+          )}
+        </div>
+        <div class="card-light">
+          <h2 style="margin: 0 0 12px; font-size: 1.2rem; font-weight: 800; color: var(--ink-dark);">局限性与注意事项</h2>
+          {brand.cons.length > 0 ? (
+            <ul style="margin: 0; padding-left: 1.25em; display: grid; gap: 8px;">
+              {brand.cons.map((item) => <li>{item}</li>)}
+            </ul>
+          ) : (
+            <p style="margin: 0; color: var(--ink-muted);">待核验</p>
+          )}
+        </div>
+      </div>
+
+      {brand.editorialReview && brand.editorialReview.length > 0 && (
+        <div class="card-light prose">
+          <h2 style="margin-top: 0;">编辑观察笔记</h2>
+          {brand.editorialReview.map((para) => <p>{para}</p>)}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

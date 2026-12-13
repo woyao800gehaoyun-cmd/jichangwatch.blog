@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到（404）｜机场观察"
+  description="你访问的页面不存在或已迁移，可返回机场观察首页或使用全站搜索查找对应专题。"
+  canonicalPath="/404/"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <section class="section section-dark" style="min-height: 62vh; display: flex; align-items: center;">
+    <div class="container" style="max-width: 720px; text-align: center;">
+      <div class="section-kicker" style="justify-content: center;">
+        <span class="idx">404</span> SIGNAL LOST
+      </div>
+      <h1 class="hero-h1" style="font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 14px;">
+        未找到该观察页面
+      </h1>
+      <p style="color: var(--ink-on-dark-muted); font-size: 1rem; margin: 0 auto 28px; max-width: 540px;">
+        该链接可能已调整或地址拼写有误。你可以回到首页，或通过全站搜索快速定位所需专题与教程。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+        <a href="/" class="btn btn-pink">返回首页</a>
+        <a href="/search/" class="btn btn-outline-light">全站搜索</a>
+        <a href="/brands/" class="btn btn-outline-light">机场品牌库</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

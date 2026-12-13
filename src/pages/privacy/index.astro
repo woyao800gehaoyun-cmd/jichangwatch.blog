@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '隐私政策', href: '/privacy/' },
+];
+---
+
+<BaseLayout
+  title="隐私政策｜机场观察"
+  description="机场观察（jichangwatch.blog）的隐私保护政策，说明静态站点访问日志、本地搜索与外部链接隐私边界。"
+  canonicalPath="/privacy/"
+  jsonLd={[buildBreadcrumbLd(breadcrumbs)]}
+>
+  <section class="section section-dark" style="padding-block: 42px 46px;">
+    <div class="container" style="max-width: 860px;">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="section-kicker"><span class="idx">LEGAL</span> PRIVACY POLICY</div>
+      <h1 class="section-title">隐私政策</h1>
+      <p class="section-desc">生效与最近核验日期：{SITE.lastUpdated}</p>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container" style="max-width: 860px;">
+      <div class="article-card prose">
+        <h2>1. 信息收集边界</h2>
+        <p>
+          机场观察（jichangwatch.blog）基于纯静态站点架构运行，不提供用户注册登录功能，也不主动收集您的姓名、手机号、邮箱、支付信息或代理订阅链接。
+        </p>
+        <h2>2. 本地站内搜索</h2>
+        <p>
+          全站搜索基于 Pagefind 静态索引在您的浏览器本地执行，输入的搜索关键词不会上传至本站自有后端数据库。
+        </p>
+        <h2>3. 托管基础设施日志</h2>
+        <p>
+          本站托管于 Cloudflare Pages 等标准边缘网络基础设施，服务商可能基于安全防护与流量调度需要记录标准 HTTP 访问元数据（如 IP 地址、User-Agent 与请求路径），相关数据处理遵循对应基础设施服务商的隐私条款。
+        </p>
+        <h2>4. 第三方外部链接</h2>
+        <p>
+          本站部分页面可能包含指向开源软件仓库、技术规范文档或外部服务页面的链接。您离开本站后，第三方网站的隐私实践不受本政策约束，请在访问前自行查阅对方隐私声明。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

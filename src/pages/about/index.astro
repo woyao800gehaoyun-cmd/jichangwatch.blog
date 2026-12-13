@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '关于我们', href: '/about/' },
+];
+---
+
+<BaseLayout
+  title="关于我们｜机场观察"
+  description="了解机场观察（jichangwatch.blog）的品牌定位、编辑原则、资料核验标准与内容更新机制。"
+  canonicalPath="/about/"
+  jsonLd={[buildBreadcrumbLd(breadcrumbs)]}
+>
+  <section class="section section-dark" style="padding-block: 42px 46px;">
+    <div class="container" style="max-width: 860px;">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="section-kicker"><span class="idx">ABOUT</span> EDITORIAL PROFILE</div>
+      <h1 class="section-title">关于机场观察</h1>
+      <p class="section-desc">{SITE.slogan} — 以研究与核验视角整理中文机场行业资料。</p>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container" style="max-width: 860px;">
+      <div class="article-card prose">
+        <h2>我们在做什么</h2>
+        <p>
+          <strong>机场观察（jichangwatch.blog）</strong>是一个专注中文机场行业资料观察、线路技术解读、代理协议百科与全平台客户端教程的独立编辑平台。我们的目标不是用情绪化口号告诉读者“哪一家绝对第一”，而是帮助读者读懂品牌、套餐、线路、IP 类型、协议与客户端之间的底层差异。
+        </p>
+        <h2>核心编辑与核验原则</h2>
+        <ul>
+          <li><strong>资料溯源：</strong>品牌数据库中的套餐价格、流量周期、协议与客户端兼容性均记录资料来源与最近核验日期。</li>
+          <li><strong>拒绝编造：</strong>未核验的字段明确标注“待核验”，绝不虚构延迟测速截图、虚假用户评价或不存在的退款承诺。</li>
+          <li><strong>商业展示与性能解耦：</strong>如页面包含推广展示顺序，会与技术评估明确区分，不把商业展示位伪装成客观性能第一名。</li>
+          <li><strong>历史软件如实标注：</strong>对 Clash for Windows、SSR 等已停止官方维护的历史工具，明确注明维护状态与迁移建议。</li>
+        </ul>
+        <h2>内容覆盖范围</h2>
+        <p>
+          全站内容涵盖 <a href="/recommendations/">2026机场推荐与选购指南</a>、<a href="/brands/">可扩展品牌数据库</a>、<a href="/lines/">中转/BGP/直连/IPLC/IEPL 线路图鉴</a>、<a href="/ip-types/">原生/家宽/住宅/机房 IP 指南</a>、<a href="/protocols/">SS/SSR/V2Ray/Trojan/VLESS/sing-box 协议百科</a>、<a href="/clients/">五大操作系统客户端中心</a> 以及 <a href="/troubleshooting/">故障观察室</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
